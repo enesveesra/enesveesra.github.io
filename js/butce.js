@@ -3,14 +3,14 @@
   const root = document.getElementById('bcalc');
   if (!root) return;
   const K = [
-    { id: 'soz', ic: '💍', t: 'Söz ve nişan', o: [['Evde, yakın aileyle', 15000], ['Küçük bir salonda', 80000], ['Büyük organizasyon', 250000]] },
-    { id: 'dugun', ic: '🎉', t: 'Düğün ve yemek', o: [['Mevlid ya da ev yemeği', 60000], ['Salon düğünü', 400000], ['Otelde gösterişli düğün', 1200000]] },
-    { id: 'kiyafet', ic: '👗', t: 'Gelinlik ve damatlık', o: [['Kiralık', 20000], ['Orta seviye', 60000], ['Tasarım, özel dikim', 200000]] },
-    { id: 'taki', ic: '💛', t: 'Takı ve altın', o: [['Alyans ve küçük bir set', 60000], ['Bilezik ve set', 250000], ['Tam takım', 700000]] },
-    { id: 'foto', ic: '📸', t: 'Fotoğraf ve video', o: [['Yakın bir dost çeksin', 5000], ['Profesyonel çekim', 40000], ['Klip, drone, albüm', 150000]] },
-    { id: 'davet', ic: '✉️', t: 'Davetiye', o: [['Dijital davetiye', 0], ['Basılı davetiye', 10000], ['Kutulu, özel tasarım', 40000]] },
-    { id: 'ev', ic: '🏠', t: 'Ev eşyası', o: [['Temel ihtiyaçlar', 150000], ['Çoğu eşya tamam', 400000], ['Her şey eksiksiz', 1000000]] },
-    { id: 'balayi', ic: '✈️', t: 'Balayı', o: [['Yakın bir yerde birkaç gün', 30000], ['Yurt içinde tatil', 80000], ['Yurt dışı', 250000]] }
+    { id: 'soz', ic: 'ring', t: 'Söz ve nişan', o: [['Evde, yakın aileyle', 15000], ['Küçük bir salonda', 80000], ['Büyük organizasyon', 250000]] },
+    { id: 'dugun', ic: 'spark', t: 'Düğün ve yemek', o: [['Mevlid ya da ev yemeği', 60000], ['Salon düğünü', 400000], ['Otelde gösterişli düğün', 1200000]] },
+    { id: 'kiyafet', ic: 'shirt', t: 'Gelinlik ve damatlık', o: [['Kiralık', 20000], ['Orta seviye', 60000], ['Tasarım, özel dikim', 200000]] },
+    { id: 'taki', ic: 'gem', t: 'Takı ve altın', o: [['Alyans ve küçük bir set', 60000], ['Bilezik ve set', 250000], ['Tam takım', 700000]] },
+    { id: 'foto', ic: 'camera', t: 'Fotoğraf ve video', o: [['Yakın bir dost çeksin', 5000], ['Profesyonel çekim', 40000], ['Klip, drone, albüm', 150000]] },
+    { id: 'davet', ic: 'mail', t: 'Davetiye', o: [['Dijital davetiye', 0], ['Basılı davetiye', 10000], ['Kutulu, özel tasarım', 40000]] },
+    { id: 'ev', ic: 'home', t: 'Ev eşyası', o: [['Temel ihtiyaçlar', 150000], ['Çoğu eşya tamam', 400000], ['Her şey eksiksiz', 1000000]] },
+    { id: 'balayi', ic: 'plane', t: 'Balayı', o: [['Yakın bir yerde birkaç gün', 30000], ['Yurt içinde tatil', 80000], ['Yurt dışı', 250000]] }
   ];
   const LS = 'sadeButce';
   let st = {}; try { st = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (_) {}
@@ -20,7 +20,7 @@
   const num = s => +String(s).replace(/[^\d]/g, '') || 0;
   const val = (k, j) => S.val[k.id + j] ?? k.o[j][1];
 
-  root.innerHTML = `<div class="bgrid"><div class="bitems">${K.map(k => `<div class="bit" data-id="${k.id}"><div class="bh"><span class="bic">${k.ic}</span><b>${k.t}</b><label class="bval"><input inputmode="numeric" aria-label="${k.t} tutarı" data-v="${k.id}"><span>TL</span></label></div>
+  root.innerHTML = `<div class="bgrid"><div class="bitems">${K.map(k => `<div class="bit" data-id="${k.id}"><div class="bh"><span class="bic"><svg class="ic" aria-hidden="true"><use href="#i-${k.ic}"/></svg></span><b>${k.t}</b><label class="bval"><input inputmode="numeric" aria-label="${k.t} tutarı" data-v="${k.id}"><span>TL</span></label></div>
       <div class="bseg" role="radiogroup" aria-label="${k.t}">${k.o.map((o, j) => `<button type="button" role="radio" data-k="${k.id}" data-j="${j}"><span>${['Sade', 'Orta', 'Gösterişli'][j]}</span><small>${o[0]}</small></button>`).join('')}</div></div>`).join('')}</div>
     <aside class="bsum" id="bsumm"><div class="bcard">
       <span class="blab">Senin planın</span><div class="btot" id="btot">0 TL</div>
@@ -47,12 +47,12 @@
     document.getElementById('bmaxt').textContent = TL(mx);
     const fark = mx - me, kira = S.kira || 1, ay = fark / kira;
     document.getElementById('bsave').innerHTML = fark > 0
-      ? `<b>${TL(fark)}</b> tasarruf ediyorsun. Bu para <b>${ay >= 24 ? (ay / 12).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' yıllık' : Math.floor(ay) + ' aylık'}</b> kira demek 🏡`
+      ? `<b>${TL(fark)}</b> tasarruf ediyorsun. Bu para <b>${ay >= 24 ? (ay / 12).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' yıllık' : Math.floor(ay) + ' aylık'}</b> kira demek`
       : `Her şey gösterişli seçili. Birkaç kalemi "Sade" yapınca farkı burada göreceksin.`;
     const b = S.birikim === '' ? null : num(S.birikim), dEl = document.getElementById('bdebt');
     if (b == null) dEl.innerHTML = `<span class="bmut">Birikiminizi yazarsanız borçla başlayıp başlamadığınızı gösteririm.</span>`;
     else if (b >= me) dEl.innerHTML = `<div class="bok">✓ Borçsuz başlıyorsunuz. Bismillah! ${b - me > 0 ? TL(b - me) + ' de cebinizde kalıyor.' : ''}</div>`;
-    else dEl.innerHTML = `<div class="bno">⚠ <b>${TL(me - b)}</b> borçla başlıyorsunuz. Sade seçenekleri bir daha düşünün.<a href="https://www.youtube.com/watch?v=BM2uig_Yvus" target="_blank" rel="noopener">▶ Evliliğin ilk hatası: Borçla başlamak</a></div>`;
+    else dEl.innerHTML = `<div class="bno"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><b>${TL(me - b)}</b> borçla başlıyorsunuz. Sade seçenekleri bir daha düşünün.<a href="https://www.youtube.com/watch?v=BM2uig_Yvus" target="_blank" rel="noopener"><svg class="ic pl" aria-hidden="true"><use href="#i-play"/></svg>Evliliğin ilk hatası: Borçla başlamak</a></div>`;
     save();
   }
   root.addEventListener('click', e => {

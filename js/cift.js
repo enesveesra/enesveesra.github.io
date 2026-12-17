@@ -90,7 +90,7 @@
   /* 5) Sonuç + kart */
   async function result(st, g) {
     const hit = g.filter((x, i) => x === st.a[i]).length, pct = Math.round(hit / N * 100), r = R.find(z => pct >= z.min);
-    const rows = st.q.map((qi, i) => { const [, qg, o] = S[qi], ok = g[i] === st.a[i]; return `<li class="${ok ? 'ok' : 'no'}"><span>${ok ? '✓' : '✕'}</span><div><b>${esc(qg.replace('{n}', st.n))}</b><small>${ok ? 'Bildin: ' + esc(o[st.a[i]]) : 'Doğrusu: ' + esc(o[st.a[i]]) + ' · Senin tahminin: ' + esc(o[g[i]])}</small></div></li>`; }).join('');
+    const rows = st.q.map((qi, i) => { const [, qg, o] = S[qi], ok = g[i] === st.a[i]; return `<li class="${ok ? 'ok' : 'no'}"><span>${ok ? '✓' : '✕'}</span><div><b>${esc(qg.replace('{n}', st.n))}</b><small>${ok ? 'Bildin: ' + esc(o[st.a[i]]) : 'Doğrusu: ' + esc(o[st.a[i]]) + '. Senin tahminin: ' + esc(o[g[i]])}</small></div></li>`; }).join('');
     box.innerHTML = `<div class="qres"><div class="qcard"><div class="qph">Kartınız hazırlanıyor…</div></div><div class="qtx"><div class="emo">${r.e}</div><div class="pct">${N} sorunun ${hit} tanesini bildin</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>
       <div class="btns"><button class="btn g" type="button" id="csh2">Kartı paylaş</button><button class="btn w" type="button" id="cdl">Kartı indir</button></div>
       <div class="btns" style="margin-top:10px"><button class="btn w" type="button" id="crev">Şimdi sen hazırla, ${esc(st.n)} çözsün</button></div></div></div>

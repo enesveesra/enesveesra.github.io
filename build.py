@@ -72,7 +72,7 @@ from datetime import date
 gun = (datetime.now(timezone(timedelta(hours=3))).date() - date.fromisoformat(newest['pub'][:10])).days
 ne = 'bugün' if gun <= 0 else 'dün' if gun == 1 else f'{gun} gün önce'
 newv = (f'<a class="newv" href="{esc(newest["link"])}" target="_blank" rel="noopener"><span class="t{" v" if newest["short"] else ""}"><img src="img/yt/{esc(newest["id"])}.jpg" alt="" loading="lazy"></span>'
-        f'<span><span class="badge"><i></i>Yeni {"Shorts" if newest["short"] else "video"}</span><b>{esc(nice(newest["title"]))}</b><small>{ne} yüklendi</small></span><span class="go">Şimdi izle ▶</span></a>')
+        f'<span><span class="badge"><i></i>Yeni {"Shorts" if newest["short"] else "video"}</span><b>{esc(nice(newest["title"]))}</b><small>{ne} yüklendi</small></span><span class="go"><svg class="ic pl" aria-hidden="true"><use href="#i-play"/></svg>Şimdi izle</span></a>')
 page = page.replace('{{NEWV}}', newv).replace('{{FEATURED}}', featured).replace('{{LONG}}', ''.join(lcard(v) for v in rest))
 page = (page.replace('{{YT}}', ''.join(card(v['link'], f'img/yt/{v["id"]}.jpg', v['title'], 'Shorts', False) for v in yt))
             .replace('{{IG}}', ''.join(card(r.get('link', 'https://www.instagram.com/enesveesra_/'), r['img'], r['title'], 'Reels', False) for r in ig))

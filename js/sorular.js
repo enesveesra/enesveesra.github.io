@@ -18,7 +18,7 @@
   root.innerHTML = `<div class="sk-chips" role="tablist" aria-label="Soru türü"><button type="button" class="on" data-c="hepsi">Hepsi</button>${Object.entries(C).map(([k, [e, n]]) => `<button type="button" data-c="${k}">${e} ${n}</button>`).join('')}</div>
     <div class="sk-stage"><div class="sk-back b2"></div><div class="sk-back b1"></div><div class="sk-card" id="skc" tabindex="0" aria-live="polite"></div>
     <svg class="sk-doodle" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 60 C 30 10, 80 0, 100 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 7" stroke-linecap="round"/><path d="M92 18 l10 12 l-15 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div class="sk-ctl"><button type="button" class="btn w" id="skp" aria-label="Önceki soru">←</button><button type="button" class="btn g" id="skn">Sonraki soru →</button><button type="button" class="btn w" id="sks" aria-label="Karıştır">🔀</button></div>
+    <div class="sk-ctl"><button type="button" class="btn w" id="skp" aria-label="Önceki soru">←</button><button type="button" class="btn g" id="skn">Sonraki soru</button><button type="button" class="btn w" id="sks" aria-label="Karıştır"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button></div>
     <p class="sk-hint">Sırayla sorun, birlikte cevaplayın. Kartı yana kaydırarak da geçebilirsiniz.</p>`;
   const card = document.getElementById('skc');
   const draw = () => {

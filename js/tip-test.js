@@ -95,9 +95,9 @@
       const best = Object.entries(sc).sort((a, b) => b[1] - a[1])[0], r = t.tip[best[0]], pct = Math.round(best[1] / Q.length * 100);
       const second = Object.entries(sc).sort((a, b) => b[1] - a[1])[1];
       const v = t.v[Math.random() * t.v.length | 0];
-      box.innerHTML = `<div class="qbar"><i style="width:100%"></i></div><div class="qres"><div class="qcard"><div class="qph">Kartın hazırlanıyor…</div></div><div class="qtx"><div class="emo">${r[0]}</div><div class="pct">%${pct} bu tarz${second ? ' · ikinci: ' + esc(t.tip[second[0]][1]) : ''}</div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="tip"><b>${t === T.sevgi ? 'Eşine ipucu' : 'Dikkat etmen gereken'}</b>${esc(r[3].replace(/^Eşine ipucu: /, ''))}</div>
+      box.innerHTML = `<div class="qbar"><i style="width:100%"></i></div><div class="qres"><div class="qcard"><div class="qph">Kartın hazırlanıyor…</div></div><div class="qtx"><div class="emo">${r[0]}</div><div class="pct">%${pct} bu tarz${second ? ', ikinci: ' + esc(t.tip[second[0]][1]) : ''}</div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="tip"><b>${t === T.sevgi ? 'Eşine ipucu' : 'Dikkat etmen gereken'}</b>${esc(r[3].replace(/^Eşine ipucu: /, ''))}</div>
         <div class="btns"><button class="btn g" type="button" data-a="sh">Kartı paylaş</button><button class="btn w" type="button" data-a="dl">Kartı indir</button></div>
-        <div class="btns" style="margin-top:10px"><a class="btn y" href="${v[0]}" target="_blank" rel="noopener">▶ ${esc(v[1])}</a><button class="btn w" type="button" data-a="re">Tekrar çöz</button></div></div></div>`;
+        <div class="btns" style="margin-top:10px"><a class="btn y" href="${v[0]}" target="_blank" rel="noopener"><svg class="ic pl" aria-hidden="true"><use href="#i-play"/></svg>${esc(v[1])}</a><button class="btn w" type="button" data-a="re">Tekrar çöz</button></div></div></div>`;
       box.querySelector('[data-a=re]').onclick = start;
       const c = await card(t, r, pct), url = c.toDataURL('image/png');
       box.querySelector('.qcard').innerHTML = `<img src="${url}" alt="Sonuç kartı: ${esc(r[1])}">`;
