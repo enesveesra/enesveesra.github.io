@@ -484,6 +484,17 @@ for(const f of document.querySelectorAll('.flip'))f.addEventListener('click',e=>
   const o={};cs.forEach(c=>{if(c.checked)o[c.dataset.id]=1});try{localStorage.setItem('sadeListe',JSON.stringify(o))}catch(_){}};
  cs.forEach(c=>{c.checked=!!st[c.dataset.id];c.addEventListener('change',up)});up()}
 {const d=document.getElementById('days');const t=Date.parse(d.dataset.date);if(isNaN(t)){d.style.display='none'}else{const n=Math.floor((Date.now()-t)/864e5)+1;document.getElementById('dnum').textContent=n.toLocaleString('tr-TR')}}
+{// mobilde YouTube / Instagram bağlantılarını uygulamada aç
+ const ua=navigator.userAgent,isA=/Android/i.test(ua),isI=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inApp=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok/i.test(ua);
+ const kind=u=>/(^|\.)youtube\.com$|^youtu\.be$/.test(u.hostname)?'yt':/(^|\.)instagram\.com$|^ig\.me$/.test(u.hostname)?'ig':'';
+ if(isI&&!inApp)for(const a of document.querySelectorAll('a[target="_blank"]')){try{if(kind(new URL(a.href)))a.removeAttribute('target')}catch(_){}}
+ if(isA||(isI&&inApp))document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href)}catch(_){return}const k=kind(u);if(!k)return;
+  e.preventDefault();
+  if(isA){const pkg=k==='yt'?'com.google.android.youtube':'com.instagram.android';location.href=`intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(u.href)};end`;return}
+  if(k==='ig'){location.href=u.href;return}
+  let gone=false;const h=()=>{gone=true};document.addEventListener('visibilitychange',h,{once:true});addEventListener('pagehide',h,{once:true});
+  location.href='youtube://'+u.host+u.pathname+u.search;
+  setTimeout(()=>{if(!gone&&!document.hidden)location.href=u.href},1600)})}
 }
 </script>
 </body>
