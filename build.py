@@ -13,32 +13,45 @@ esc = lambda s: html.escape(s, quote=True)
 fmt = lambda n: f'{n:,}'.replace(',', '.')
 
 ns = {'a': 'http://www.w3.org/2005/Atom', 'm': 'http://search.yahoo.com/mrss/', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
-root = E.fromstring(get(f'https://www.youtube.com/feeds/videos.xml?channel_id={CH}'))
 os.makedirs(os.path.join(HERE, 'img/yt'), exist_ok=True)
-yt = []
-for e in root.findall('a:entry', ns):
-    vid = e.find('yt:videoId', ns).text
-    title = re.sub(r'\s*#\S+', '', e.find('a:title', ns).text).strip()
-    views = int(e.find('m:group/m:community/m:statistics', ns).get('views'))
-    link = e.find('a:link', ns).get('href')
-    out = os.path.join(HERE, 'img/yt', vid + '.jpg')
-    if not os.path.exists(out):
-        try:
-            raw = get(f'https://i.ytimg.com/vi/{vid}/oar2.jpg')
-        except Exception:
-            raw = get(f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg')
-        open(out, 'wb').write(raw)
-        im = Image.open(out).convert('RGB'); im.thumbnail((540, 960)); im.save(out, quality=82)
-    yt.append(dict(id=vid, title=title, views=views, link=link))
 
+def feed(prefix, vertical):
+    """UULF = yatay videolar, UUSH = Shorts (kanalın kendi listeleri)."""
+    root = E.fromstring(get(f'https://www.youtube.com/feeds/videos.xml?playlist_id={prefix}{CH[2:]}'))
+    out_list = []
+    for e in root.findall('a:entry', ns):
+        vid = e.find('yt:videoId', ns).text
+        title = re.sub(r'\s*#\S+', '', e.find('a:title', ns).text).strip()
+        views = int(e.find('m:group/m:community/m:statistics', ns).get('views'))
+        link = e.find('a:link', ns).get('href')
+        out = os.path.join(HERE, 'img/yt', vid + '.jpg')
+        if not os.path.exists(out):
+            raw = None
+            for name in (['oar2', 'hqdefault'] if vertical else ['maxresdefault', 'hqdefault']):
+                try:
+                    raw = get(f'https://i.ytimg.com/vi/{vid}/{name}.jpg'); break
+                except Exception:
+                    pass
+            open(out, 'wb').write(raw)
+            im = Image.open(out).convert('RGB')
+            im.thumbnail((540, 960) if vertical else (640, 360)); im.save(out, quality=82)
+        out_list.append(dict(id=vid, title=title, views=views, link=link))
+    return out_list
+
+long = feed('UULF', False)
+yt = feed('UUSH', True)
 ig = json.load(open(os.path.join(HERE, 'instagram.json'), encoding='utf-8'))
 now = datetime.now(timezone(timedelta(hours=3))).strftime('%d.%m.%Y %H:%M')
 card = lambda href, img, t, sub: (f'<a class="sh" href="{esc(href)}" target="_blank" rel="noopener"><img src="{esc(img)}" alt="" loading="lazy"><span class="pl"></span>'
                                   f'<b>{esc(t)}</b><small>{esc(sub)}</small></a>')
 page = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
+allv = long + yt
+lcard = lambda v: (f'<a class="lv" href="{esc(v["link"])}" target="_blank" rel="noopener"><img src="img/yt/{esc(v["id"])}.jpg" alt="" loading="lazy"><span class="pl"></span>'
+                   f'<b>{esc(v["title"])}</b><small>{fmt(v["views"])} izlenme</small></a>')
+page = page.replace('{{LONG}}', ''.join(lcard(v) for v in long))
 page = (page.replace('{{YT}}', ''.join(card(v['link'], f'img/yt/{v["id"]}.jpg', v['title'], f'{fmt(v["views"])} izlenme') for v in yt))
             .replace('{{IG}}', ''.join(card(r.get('link', 'https://www.instagram.com/enesveesra_/'), r['img'], r['title'], 'Reels') for r in ig))
-            .replace('{{YT_N}}', str(len(yt))).replace('{{YT_VIEWS}}', fmt(sum(v['views'] for v in yt)))
-            .replace('{{TOP_VIEWS}}', fmt(max(v['views'] for v in yt))).replace('{{UPDATED}}', now))
+            .replace('{{YT_N}}', str(len(allv))).replace('{{YT_VIEWS}}', fmt(sum(v['views'] for v in allv)))
+            .replace('{{TOP_VIEWS}}', fmt(max(v['views'] for v in allv))).replace('{{UPDATED}}', now))
 open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page)
 print('ok', len(yt), 'video')

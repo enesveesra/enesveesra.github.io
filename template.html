@@ -68,6 +68,21 @@ header .wrap.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-
 .arr{display:flex;gap:8px}
 .arr button{width:46px;height:46px;border-radius:50%;border:0;background:#ffffff1c;color:#fff;font-size:22px;cursor:pointer}
 .arr button:hover,.arr button:focus-visible{background:var(--mag);outline:none}
+.lrail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-bottom:40px;scrollbar-color:var(--mag) transparent}
+.lv{scroll-snap-align:start;display:block;text-decoration:none;position:relative}
+.lv img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:#2a0656}
+.lv .pl{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.lv .pl::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.lv b{display:block;font-weight:600;font-size:16px;line-height:1.3;margin-top:10px}
+.lv small{color:var(--soft);font-size:14px}
+.lv:hover img{outline:3px solid var(--neon)}
+h3.sub{font:700 26px Mayeka,Outfit,sans-serif;margin:0 0 6px}
+.trt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.trt a{display:block;text-decoration:none;position:relative}
+.trt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block;box-shadow:0 0 0 2px #ffffff22}
+.trt a:hover img{box-shadow:0 0 0 3px var(--neon),0 0 30px #ff5fe366}
+.trt b{display:block;font-size:18px;font-weight:600;margin-top:10px}
+.trt small{color:var(--soft)}
 .yt{background:var(--deep2)}
 .ig{background:linear-gradient(160deg,var(--mag),#7a0e9e 60%,var(--pur))}
 .ig .lead,.ig .sh small{color:#ffe1f8}
@@ -117,9 +132,9 @@ footer img{height:22px;width:auto}
   <div class="ph"><img src="img/biz.jpg" alt="Enes ve Esra"><span>Merhaba, biz Enes ve Esra</span></div>
  </div>
  <div class="wrap stats">
-  <div><b>{{YT_VIEWS}}</b><small>son {{YT_N}} videoda izlenme</small></div>
+  <div><b>{{YT_VIEWS}}</b><small>son {{YT_N}} videoda toplam izlenme</small></div>
   <div><b>{{TOP_VIEWS}}</b><small>en çok izlenen videomuz</small></div>
-  <div><b class="m">TRT Türk</b><small>Benim Güzel Ailem konuğuyduk</small></div>
+  <div><b class="m">TRT Türk</b><small>aile programına konuk olduk</small></div>
  </div>
 </header>
 
@@ -127,7 +142,12 @@ footer img{height:22px;width:auto}
  <div class="wrap">
   <h2>YouTube <i>kanalımız</i></h2>
   <div class="ctl">
-   <p class="lead">En yeni Shorts videolarımız. Kanala yüklendikçe burada da görünür.</p>
+   <div><h3 class="sub">Videolarımız</h3><p class="lead">Uzun sohbetler, vlog'lar ve program bölümleri.</p></div>
+   <div class="arr"><button type="button" data-r="lr" data-d="-1" aria-label="Önceki">‹</button><button type="button" data-r="lr" data-d="1" aria-label="Sonraki">›</button></div>
+  </div>
+  <div class="lrail rail" id="lr">{{LONG}}</div>
+  <div class="ctl">
+   <div><h3 class="sub">Shorts</h3><p class="lead">Kısa kesitler. Kanala yüklendikçe burada da görünür.</p></div>
    <div class="arr"><button type="button" data-r="ytr" data-d="-1" aria-label="Önceki">‹</button><button type="button" data-r="ytr" data-d="1" aria-label="Sonraki">›</button></div>
   </div>
   <div class="rail" id="ytr">{{YT}}</div>
@@ -146,13 +166,13 @@ footer img{height:22px;width:auto}
  </div>
 </section>
 
-<section class="band tv" id="trt">
+<section class="band" id="trt">
  <div class="wrap">
-  <div class="screen"><div><span>Konuğuyduk</span><b>TRT Türk</b><span>Benim Güzel Ailem</span></div></div>
-  <div>
-   <h2>Ekranlarda <i>da biz</i></h2>
-   <p class="lead">TRT Türk'te Benim Güzel Ailem programına konuk olduk. Evliliğimizi, ev hayatımızı ve küçük kurallarımızı anlattığımız bölümlerden kesitler kanalımızda.</p>
-   <a class="btn y" href="https://www.youtube.com/channel/UCjkFPfE-cy4BMkpR-ixLvlA" target="_blank" rel="noopener">Kesitleri izle</a>
+  <h2>TRT Türk <i>ekranlarında</i></h2>
+  <p class="lead">TRT Türk'ün aile programına konuk olduk. İki bölümün tamamı kanalımızda.</p>
+  <div class="trt">
+   <a href="https://www.youtube.com/watch?v=nLAyU_MmCUQ" target="_blank" rel="noopener"><img src="img/trt/nLAyU_MmCUQ.jpg" alt="TRT Türk Aile programı, Enes ve Esra tam bölüm: Duygusal güven"><b>1. bölüm · Duygusal güven</b><small>Tam bölüm, YouTube'da izle</small></a>
+   <a href="https://www.youtube.com/watch?v=jXFKxS3bJtU" target="_blank" rel="noopener"><img src="img/trt/jXFKxS3bJtU.jpg" alt="TRT Türk Aile programı 2. bölüm: Tartışma kültürü"><b>2. bölüm · Tartışma kültürü</b><small>Tam bölüm, YouTube'da izle</small></a>
   </div>
  </div>
 </section>
