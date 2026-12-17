@@ -93,6 +93,7 @@
     };
     const done = async () => {
       const best = Object.entries(sc).sort((a, b) => b[1] - a[1])[0], r = t.tip[best[0]], pct = Math.round(best[1] / Q.length * 100);
+      window.eeKayit && eeKayit({ tur: 'test', test: t.ad.replace('?', ''), sonuc: r[1], puan: pct });
       const second = Object.entries(sc).sort((a, b) => b[1] - a[1])[1];
       const v = t.v[Math.random() * t.v.length | 0];
       box.innerHTML = `<div class="qbar"><i style="width:100%"></i></div><div class="qres"><div class="qcard"><div class="qph">Kartın hazırlanıyor…</div></div><div class="qtx"><div class="emo">${r[0]}</div><div class="pct">%${pct} bu tarz${second ? ', ikinci: ' + esc(t.tip[second[0]][1]) : ''}</div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="tip"><b>${t === T.sevgi ? 'Eşine ipucu' : 'Dikkat etmen gereken'}</b>${esc(r[3].replace(/^Eşine ipucu: /, ''))}</div>

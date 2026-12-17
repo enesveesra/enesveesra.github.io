@@ -801,6 +801,41 @@ footer img{height:22px;width:auto}
 .bno .ic{color:#c2263a;margin-right:4px}
 #sks .ic{width:18px;height:18px;vertical-align:-.25em}
 
+
+/* soru formu */
+.sf{max-width:640px;margin:0 auto 26px;text-align:left;display:grid;gap:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sf textarea,.sf input[name=rumuz]{width:100%;box-sizing:border-box;border:1px solid #ffffff38;background:#ffffff14;color:#fff;border-radius:18px;padding:14px 16px;font:500 16px/1.5 Quicksand,sans-serif;resize:vertical;transition:border-color .2s,background .2s}
+.sf input[name=rumuz]{border-radius:14px;padding:11px 14px;font-size:15px}
+.sf textarea::placeholder,.sf input::placeholder{color:#f1e2ff8c}
+.sf textarea:focus,.sf input:focus{outline:none;border-color:var(--neon);background:#ffffff1f}
+.sf-row{display:grid;gap:14px}
+.sf-f{border:0;margin:0;padding:0;min-width:0}
+.sf-f>span,.sf-f legend{display:block;font:700 14px Quicksand,sans-serif;color:#f1e2ff;margin-bottom:8px;padding:0}
+.sf-f small{font-weight:500;opacity:.75}
+.sf-ch{display:flex;flex-wrap:wrap;gap:8px}
+.sf-ch label{position:relative}
+.sf-ch input,.sf-ok input{position:absolute;opacity:0;pointer-events:none}
+.sf-ch span{display:block;padding:8px 14px;border-radius:99px;border:1px solid #ffffff38;font:600 14px Quicksand,sans-serif;cursor:pointer;transition:all .2s}
+.sf-ch label:hover span{border-color:#fff}
+.sf-ch input:checked+span{background:#fff;color:#2a0656;border-color:#fff}
+.sf-ch input:focus-visible+span,.sf-ok input:focus-visible+span::before{outline:2px solid var(--neon);outline-offset:2px}
+.sf-ok{display:flex;cursor:pointer;font:600 14.5px/1.4 Quicksand,sans-serif;color:#f1e2ff}
+.sf-ok span{display:flex;gap:10px;align-items:flex-start}
+.sf-ok span::before{content:"";flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #ffffff80;margin-top:-1px;transition:all .2s}
+.sf-ok input:checked+span::before{background:#fff center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0656' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");border-color:#fff}
+.sf-hp{position:absolute;left:-9999px;width:1px;height:1px}
+.sf-b{justify-self:start}
+.sf-b[disabled]{opacity:.6;cursor:wait}
+.sf-m{margin:0;font:600 15px Quicksand,sans-serif;min-height:0}
+.sf-m.ok{color:#c6ffe4}.sf-m.no{color:#ffd0d8}
+.sf-n{margin:-6px 0 0;font-size:13px;color:#f1e2ffa6}
+.sf.sent>*:not(.sf-m){display:none}
+.sf.sent .sf-m{text-align:center;font-size:18px;padding:22px;border-radius:20px;background:#ffffff14}
+.sf-alt{align-items:center;gap:12px}
+.sf-alt>span{color:#f1e2ffb3;font-weight:600}
+@media(min-width:700px){.sf-row{grid-template-columns:1fr 1fr}.sf-row>label{grid-column:1/-1}}
+@media(max-width:700px){.sf-b{justify-self:stretch;justify-content:center;text-align:center}}
 /* sade kurallar: vurgu kelime yok, büyük harf etiket yok */
 h2 i,.ask .box h2 i,.tph i,.quiz .tph i,.butce .tph i,.cift .tph i,.sk-sec .tph i,.yol-sec .tph i{color:inherit;font-weight:inherit}
 .hadis .ey,.feat .badge,.newv .badge,.flip .f small,.blab,.sk-n,.dv-f small{text-transform:none;letter-spacing:.01em}
@@ -898,8 +933,24 @@ document.getElementById('inskip').onclick=end;addEventListener('keydown',functio
  </div>
 </section>
 
-<footer><div class="wrap"><img src="/img/logo.png" alt="enes & esra"><div class="fq" id="fq" aria-live="polite"><p>“Sizin en hayırlınız, hanımlarına karşı en iyi davrananızdır.”<small>Hadis-i şerif (Tirmizî, Radâ 11)</small></p><p>“Ey gençler topluluğu! Sizden evlenmeye gücü yeten evlensin. Çünkü evlilik gözü haramdan daha iyi korur, iffeti daha iyi muhafaza eder.”<small>Hadis-i şerif (Buhârî, Nikâh 2; Müslim, Nikâh 1)</small></p><p>“Bereket bakımından en büyük nikâh, masrafı en az olanıdır.”<small>Hadis-i şerif (Ahmed b. Hanbel, Müsned VI, 82)</small></p><p>“Nikâh benim sünnetimdir. Kim benim sünnetimle amel etmezse benden değildir.”<small>Hadis-i şerif (İbn Mâce, Nikâh 1)</small></p><p>“Dünya geçici bir faydalanmadır. Dünya nimetlerinin en hayırlısı salih eştir.”<small>Hadis-i şerif (Müslim, Radâ 64)</small></p><p>“Dinini ve ahlâkını beğendiğiniz biri size evlenmek için gelirse onu evlendirin.”<small>Hadis-i şerif (Tirmizî, Nikâh 3)</small></p><p>“Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranızda sevgi ve merhamet var etmesi de O'nun varlığının delillerindendir.”<small>Ayet-i kerime (Rûm Sûresi 21)</small></p><p>“Rabbimiz! Bize gözümüzü aydınlatacak eşler ve nesiller bağışla, bizi takva sahiplerine önder kıl.”<small>Dua (Furkân Sûresi 74)</small></p></div><span>Son güncelleme 17.12.2026 23:19</span></div></footer>
+<footer><div class="wrap"><img src="/img/logo.png" alt="enes & esra"><div class="fq" id="fq" aria-live="polite"><p>“Sizin en hayırlınız, hanımlarına karşı en iyi davrananızdır.”<small>Hadis-i şerif (Tirmizî, Radâ 11)</small></p><p>“Ey gençler topluluğu! Sizden evlenmeye gücü yeten evlensin. Çünkü evlilik gözü haramdan daha iyi korur, iffeti daha iyi muhafaza eder.”<small>Hadis-i şerif (Buhârî, Nikâh 2; Müslim, Nikâh 1)</small></p><p>“Bereket bakımından en büyük nikâh, masrafı en az olanıdır.”<small>Hadis-i şerif (Ahmed b. Hanbel, Müsned VI, 82)</small></p><p>“Nikâh benim sünnetimdir. Kim benim sünnetimle amel etmezse benden değildir.”<small>Hadis-i şerif (İbn Mâce, Nikâh 1)</small></p><p>“Dünya geçici bir faydalanmadır. Dünya nimetlerinin en hayırlısı salih eştir.”<small>Hadis-i şerif (Müslim, Radâ 64)</small></p><p>“Dinini ve ahlâkını beğendiğiniz biri size evlenmek için gelirse onu evlendirin.”<small>Hadis-i şerif (Tirmizî, Nikâh 3)</small></p><p>“Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranızda sevgi ve merhamet var etmesi de O'nun varlığının delillerindendir.”<small>Ayet-i kerime (Rûm Sûresi 21)</small></p><p>“Rabbimiz! Bize gözümüzü aydınlatacak eşler ve nesiller bağışla, bizi takva sahiplerine önder kıl.”<small>Dua (Furkân Sûresi 74)</small></p></div><span>Son güncelleme 17.12.2026 23:53</span></div></footer>
 
+<script>
+{// soru formu + isimsiz test istatistiği
+ const API=window.EE_API='https://script.google.com/macros/s/AKfycbxJFv1pYQ1fLJa_v4jAAy7GB_KStU5WLt_UPm5AYv1N9EHxWi1GsF9G93XeHdp790xo5Q/exec';
+ window.eeKayit=o=>{if(!API)return Promise.resolve();return fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(o)}).catch(()=>{})};
+ const f=document.getElementById('sf');
+ if(f){const m=document.getElementById('sfm');
+  f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f),soru=(d.get('soru')||'').trim();
+   if(soru.length<5){m.className='sf-m no';m.textContent='Sorunu birkaç kelimeyle yaz, öyle gönderelim.';f.soru.focus();return}
+   const son=+localStorage.getItem('soruSon')||0;if(Date.now()-son<30000){m.className='sf-m no';m.textContent='Az önce bir soru gönderdin. Yarım dakika sonra tekrar deneyebilirsin.';return}
+   const b=f.querySelector('.sf-b');b.disabled=true;b.textContent='Gönderiliyor…';
+   try{if(!API)throw 0;await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({tur:'soru',soru,rumuz:d.get('rumuz')||'',durum:d.get('durum')||'',yas:d.get('yas')||'',izin:!!d.get('izin'),hp:d.get('hp')||'',sayfa:location.pathname})});
+    localStorage.setItem('soruSon',Date.now());m.className='sf-m ok';m.textContent='Sorun bize ulaştı, teşekkürler. En çok sorulanları videolarda cevaplıyoruz.';f.classList.add('sent');
+   }catch(_){m.className='sf-m no';m.textContent='Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da Instagram\'dan yaz.';b.disabled=false;b.textContent='Soruyu gönder'}
+  })}
+}
+</script>
 <script>
 {// eski tek sayfa linkleri → yeni sayfalar
  const h=location.hash,p=location.pathname;
@@ -1035,7 +1086,7 @@ if(document.getElementById('qbox')){// Evliliğe hazır mısın? — 25 soruluk 
   y=CY+CH+95;x.fillStyle=grad(W/2-260,W/2+260);x.font='700 70px Mayeka,Quicksand,sans-serif';x.fillText('Evlilik zor değil',W/2,y);
   x.fillStyle='#5a4a6e';x.font='600 36px Quicksand,sans-serif';x.fillText('Biz de okurken evlendik ♡',W/2,y+60);
   return c};
- const done=async()=>{const pct=Math.round(sc/(N*3)*100),r=R.find(z=>pct>=z.min);const weak=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];
+ const done=async()=>{const pct=Math.round(sc/(N*3)*100),r=R.find(z=>pct>=z.min);window.eeKayit&&eeKayit({tur:'test',test:'Hazır mısın',sonuc:r.t,puan:pct});const weak=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];
   const tip=weak&&weak[1]>0?TIPS[weak[0]]:'Her konuda dengeli cevaplar verdin. Maşallah!';
   box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qres"><div class="qcard"><div class="qph">Kartın hazırlanıyor…</div></div><div class="qtx"><div class="emo">${r.e}</div><div class="pct">%${pct} hazır</div><h3>${r.t}</h3><p>${r.d}</p><div class="tip"><b>Sana özel ipucu</b>${tip}</div><div class="btns"><button class="btn g" type="button" id="qsh">Kartı paylaş</button><button class="btn w" type="button" id="qdl">Kartı indir</button></div><div class="btns" style="margin-top:10px"><a class="btn y" href="${r.v[0]}" target="_blank" rel="noopener"><svg class="ic pl" aria-hidden="true"><use href="#i-play"/></svg>${r.v[1]}</a><button class="btn w" type="button" id="qre">Tekrar çöz</button></div></div></div>`;
   document.getElementById('qre').onclick=start;
