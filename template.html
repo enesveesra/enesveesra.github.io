@@ -249,6 +249,24 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear
 .days span{font-size:18px;color:#f1e2ff}
 .days span strong{display:block;font:700 22px Mayeka,Outfit,sans-serif;color:#fff}
 .bizd{background:var(--deep2)}
+/* MOBİL */
+@media(max-width:700px){
+ nav{padding:8px 0 8px 16px}
+ nav .wrap{flex-wrap:nowrap;gap:16px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}
+ nav .wrap::-webkit-scrollbar{display:none}
+ nav img{height:22px;flex:none;margin-right:6px}
+ nav a{flex:none;font-size:14.5px}
+ .feat .bigpl{top:16px;right:16px;left:auto;margin:0;width:54px;height:54px;box-shadow:0 0 0 6px #ffffff33}
+ .feat .bigpl::after{left:21px;top:16px;border-left-width:18px;border-top-width:11px;border-bottom-width:11px}
+ .feat .ov{padding:50px 18px 16px}
+ .cards{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-right:calc(-1*max(5vw,16px));padding-right:max(5vw,16px);scrollbar-width:none}
+ .cards::-webkit-scrollbar{display:none}
+ .flip{scroll-snap-align:start;height:250px}
+ .korku .lead::after{content:" Kaydırarak hepsini gör →";font-weight:600;color:var(--mag)}
+ header .wrap.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header .wrap.stats div:last-child{grid-column:1/-1}
+ .stats div{padding:14px 16px}
+}
 footer{background:#0c0118;color:var(--soft);font-size:14px;padding:26px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 footer img{height:22px;width:auto}
