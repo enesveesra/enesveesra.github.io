@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enes ve Esra</title>
+<meta name="description" content="Enes ve Esra: aile, evlilik ve ev hayatı üzerine samimi sohbetler. YouTube Shorts videolarımız, Instagram Reels'lerimiz ve TRT Türk Benim Güzel Ailem programı kesitleri.">
+<link rel="canonical" href="https://enesveesra.github.io/">
+<meta property="og:title" content="Enes ve Esra">
+<meta property="og:description" content="Aile, evlilik ve ev hayatı üzerine samimi sohbetler.">
+<meta property="og:image" content="https://enesveesra.github.io/img/biz.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/biz.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Mayeka;src:url(font/mayeka-bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:Mayeka;src:url(font/mayeka-regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:Mayeka;src:url(font/mayeka-thin.otf) format("opentype");font-weight:200;font-display:swap}
+:root{color-scheme:dark;--mag:#b5189f;--neon:#ff5fe3;--pur:#560dad;--deep:#1c0438;--deep2:#2a0656;--ink:#fbefff;--soft:#d8c4ec;--yt:#ff3b5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.05;margin:0}
+h2{font:700 clamp(34px,5vw,54px)/1.05 Mayeka,Outfit,sans-serif;margin-bottom:10px}
+h2 i{font-weight:200;font-style:normal}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 30px}
+nav{position:sticky;top:0;z-index:5;background:#1c0438ee;backdrop-filter:blur(8px);padding:10px max(5vw,16px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav img{height:26px;width:auto;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px}
+nav a:hover,nav a:focus-visible{color:var(--neon)}
+header{background:radial-gradient(120% 90% at 85% 10%,var(--mag) 0,var(--pur) 45%,var(--deep) 85%);overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+header .logo{width:min(100%,560px);height:auto;display:block}
+header p{font-size:clamp(18px,1.7vw,21px);max-width:36ch;margin:24px 0 28px;color:#f1e2ff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:#fff;color:var(--deep)}
+.btn.y{background:var(--yt);color:#fff}
+.btn.g{background:linear-gradient(90deg,var(--mag),var(--pur));color:#fff;box-shadow:0 0 0 2px #ffffff55 inset}
+.btn:focus-visible,.sh:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.ph{position:relative;max-width:460px;justify-self:center;width:100%}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:28px;display:block;border:3px solid var(--neon);box-shadow:0 0 24px #ff5fe399,0 0 70px #b5189f66}
+.ph span{position:absolute;left:-14px;bottom:28px;background:#fff;color:var(--deep);font:700 18px Mayeka,Outfit,sans-serif;padding:10px 18px;border-radius:14px;transform:rotate(-4deg)}
+@media(max-width:800px){header .wrap{grid-template-columns:1fr}.ph{max-width:380px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.stats div{background:#ffffff12;border-radius:18px;padding:16px 20px}
+.stats b{display:block;font:800 clamp(28px,3.4vw,40px)/1.1 Outfit,sans-serif}
+.stats b.m{font-family:Mayeka,Outfit,sans-serif;font-weight:700}
+header .wrap.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(max-width:800px){header .wrap.stats{grid-template-columns:1fr}}
+.stats small{color:var(--soft);font-size:15px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--mag) transparent}
+.sh{scroll-snap-align:start;display:block;text-decoration:none;position:relative}
+.sh img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block;background:#2a0656}
+.sh .pl{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.sh .pl::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.sh b{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-top:10px}
+.sh small{color:var(--soft);font-size:14px}
+.sh:hover img{outline:3px solid var(--neon)}
+.ctl{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ctl .lead{margin:0}
+.arr{display:flex;gap:8px}
+.arr button{width:46px;height:46px;border-radius:50%;border:0;background:#ffffff1c;color:#fff;font-size:22px;cursor:pointer}
+.arr button:hover,.arr button:focus-visible{background:var(--mag);outline:none}
+.yt{background:var(--deep2)}
+.ig{background:linear-gradient(160deg,var(--mag),#7a0e9e 60%,var(--pur))}
+.ig .lead,.ig .sh small{color:#ffe1f8}
+.note{font-size:14px;color:#ffd6f6;margin-top:14px}
+.tv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:800px){.tv .wrap{grid-template-columns:1fr}}
+.screen{background:#0c0118;border-radius:22px;padding:14px;border:2px solid #ffffff22}
+.screen div{aspect-ratio:16/9;border-radius:12px;background:radial-gradient(circle at 30% 30%,var(--mag),var(--pur) 70%);display:grid;place-items:center;text-align:center;padding:16px}
+.screen b{display:block;font:700 clamp(30px,4vw,46px)/1 Mayeka,Outfit,sans-serif}
+.screen span{font-weight:300;font-size:19px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:8px}
+.duo div{background:#ffffff10;border-radius:20px;padding:22px 24px;border-left:4px solid var(--neon)}
+.duo div:last-child{border-left-color:#a77bff}
+.duo h3{font:700 26px Mayeka,Outfit,sans-serif}
+.duo p{margin:6px 0 0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{background:#ffffff14;border-radius:999px;padding:8px 16px;font-size:15px}
+footer{background:#0c0118;color:var(--soft);font-size:14px;padding:26px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer img{height:22px;width:auto}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <img src="img/logo.png" alt="enes & esra">
+ <a href="#youtube">YouTube</a>
+ <a href="#instagram">Instagram</a>
+ <a href="#trt">TRT Türk</a>
+ <a href="#biz">Biz</a>
+</div></nav>
+
+<header class="band">
+ <div class="wrap">
+  <div>
+   <img class="logo" src="img/logo.png" alt="enes & esra">
+   <p>Okurken evlendik. Şimdi aile, evlilik ve hayatın tam ortasından samimi sohbetler yapıyoruz.</p>
+   <div class="btns">
+    <a class="btn y" href="https://www.youtube.com/channel/UCjkFPfE-cy4BMkpR-ixLvlA?sub_confirmation=1" target="_blank" rel="noopener">
+     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>
+     Abone ol</a>
+    <a class="btn g" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+     Instagram</a>
+   </div>
+  </div>
+  <div class="ph"><img src="img/biz.jpg" alt="Enes ve Esra"><span>Merhaba, biz Enes ve Esra</span></div>
+ </div>
+ <div class="wrap stats">
+  <div><b>59.907</b><small>son 15 videoda izlenme</small></div>
+  <div><b>15.920</b><small>en çok izlenen videomuz</small></div>
+  <div><b class="m">TRT Türk</b><small>Benim Güzel Ailem konuğuyduk</small></div>
+ </div>
+</header>
+
+<section class="band yt" id="youtube">
+ <div class="wrap">
+  <h2>YouTube <i>kanalımız</i></h2>
+  <div class="ctl">
+   <p class="lead">En yeni Shorts videolarımız. Kanala yüklendikçe burada da görünür.</p>
+   <div class="arr"><button type="button" data-r="ytr" data-d="-1" aria-label="Önceki">‹</button><button type="button" data-r="ytr" data-d="1" aria-label="Sonraki">›</button></div>
+  </div>
+  <div class="rail" id="ytr"><a class="sh" href="https://www.youtube.com/shorts/HZGHGyVkl38" target="_blank" rel="noopener"><img src="img/yt/HZGHGyVkl38.jpg" alt="" loading="lazy"><span class="pl"></span><b>Eşimin telefon şifresini bilmeli miyim?</b><small>6.578 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/SrMHzStfX_4" target="_blank" rel="noopener"><img src="img/yt/SrMHzStfX_4.jpg" alt="" loading="lazy"><span class="pl"></span><b>EV BİR GÜNDE DOLMAK ZORUNDA MI?</b><small>15.920 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/y_jC8gqytgg" target="_blank" rel="noopener"><img src="img/yt/y_jC8gqytgg.jpg" alt="" loading="lazy"><span class="pl"></span><b>BİRAZ DA YAPAY ZEKA ZEKANIN FAYDALARINI KONUŞALIM 😅</b><small>817 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/Xa-mBqo65dI" target="_blank" rel="noopener"><img src="img/yt/Xa-mBqo65dI.jpg" alt="" loading="lazy"><span class="pl"></span><b>Trt Türk - Günü küs bitirmeyin!</b><small>1.776 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/IJrwTHJC0I4" target="_blank" rel="noopener"><img src="img/yt/IJrwTHJC0I4.jpg" alt="" loading="lazy"><span class="pl"></span><b>Evlilik akademik başarıya engel mi?</b><small>8.261 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/V8NWuYzdNAw" target="_blank" rel="noopener"><img src="img/yt/V8NWuYzdNAw.jpg" alt="" loading="lazy"><span class="pl"></span><b>Eşinle tartışınca ilk kime anlatırsın?</b><small>2.057 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/T7FkDmtU0MU" target="_blank" rel="noopener"><img src="img/yt/T7FkDmtU0MU.jpg" alt="" loading="lazy"><span class="pl"></span><b>BU AKŞAM TRT TÜRK EKRANLARINDAYIZ!!!</b><small>2.273 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/ClvYv2xYHqk" target="_blank" rel="noopener"><img src="img/yt/ClvYv2xYHqk.jpg" alt="" loading="lazy"><span class="pl"></span><b>EL ALEM NE DER?</b><small>1.555 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/LzxRe49HcaM" target="_blank" rel="noopener"><img src="img/yt/LzxRe49HcaM.jpg" alt="" loading="lazy"><span class="pl"></span><b>Erkekle Kadın Aynı Süreci Yaşamıyor!</b><small>1.647 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/Suv6jlhHoxM" target="_blank" rel="noopener"><img src="img/yt/Suv6jlhHoxM.jpg" alt="" loading="lazy"><span class="pl"></span><b>Sizin en hayırlınız, eşine (ailesine) karşı en iyi davrananınızdır.</b><small>986 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/XFdrFdQ4yBQ" target="_blank" rel="noopener"><img src="img/yt/XFdrFdQ4yBQ.jpg" alt="" loading="lazy"><span class="pl"></span><b>Sizce her şey dört dörtlük mü olmalı yoksa yoldaykende tamamlamak mümkün mü?</b><small>1.569 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/2Q1TniUakvA" target="_blank" rel="noopener"><img src="img/yt/2Q1TniUakvA.jpg" alt="" loading="lazy"><span class="pl"></span><b>Evlilik abartıldığı kadar zor mu?</b><small>2.075 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/UHF8H7dM_i0" target="_blank" rel="noopener"><img src="img/yt/UHF8H7dM_i0.jpg" alt="" loading="lazy"><span class="pl"></span><b>Sosyal medyanın olumlu etkileri🤌🤌🤌.</b><small>3.670 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/XyCVc57myRs" target="_blank" rel="noopener"><img src="img/yt/XyCVc57myRs.jpg" alt="" loading="lazy"><span class="pl"></span><b>Neden evlenmek isteyen gençlere hayatını yaşa diyoruz?</b><small>2.364 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/VSXctOjvebA" target="_blank" rel="noopener"><img src="img/yt/VSXctOjvebA.jpg" alt="" loading="lazy"><span class="pl"></span><b>Kadınlar ne söyler erkekler ne anlar 🥲🙃😅</b><small>8.359 izlenme</small></a></div>
+ </div>
+</section>
+
+<section class="band ig" id="instagram">
+ <div class="wrap">
+  <h2>Instagram <i>Reels</i></h2>
+  <div class="ctl">
+   <p class="lead">Sohbetimize sen de katıl. Yeni Reels'ler için bizi Instagram'da takip et.</p>
+   <div class="arr"><button type="button" data-r="igr" data-d="-1" aria-label="Önceki">‹</button><button type="button" data-r="igr" data-d="1" aria-label="Sonraki">›</button></div>
+  </div>
+  <div class="rail" id="igr"><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r0.jpg" alt="" loading="lazy"><span class="pl"></span><b>Bu akşam TRT Türk ekranlarındayız</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r1.jpg" alt="" loading="lazy"><span class="pl"></span><b>Ev bir günde dolmak zorunda mı?</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r2.jpg" alt="" loading="lazy"><span class="pl"></span><b>Biraz da yapay zekâyı konuşalım</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r3.jpg" alt="" loading="lazy"><span class="pl"></span><b>Günü küs bitirmeyin</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r4.jpg" alt="" loading="lazy"><span class="pl"></span><b>Birlikte sohbet</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r5.jpg" alt="" loading="lazy"><span class="pl"></span><b>Esra anlatıyor</b><small>Reels</small></a></div>
+  <div class="btns" style="margin-top:22px"><a class="btn" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener">@enesveesra_ hesabına git</a></div>
+ </div>
+</section>
+
+<section class="band tv" id="trt">
+ <div class="wrap">
+  <div class="screen"><div><span>Konuğuyduk</span><b>TRT Türk</b><span>Benim Güzel Ailem</span></div></div>
+  <div>
+   <h2>Ekranlarda <i>da biz</i></h2>
+   <p class="lead">TRT Türk'te Benim Güzel Ailem programına konuk olduk. Evliliğimizi, ev hayatımızı ve küçük kurallarımızı anlattığımız bölümlerden kesitler kanalımızda.</p>
+   <a class="btn y" href="https://www.youtube.com/channel/UCjkFPfE-cy4BMkpR-ixLvlA" target="_blank" rel="noopener">Kesitleri izle</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="biz">
+ <div class="wrap">
+  <h2>Biz <i>kimiz</i></h2>
+  <div class="duo">
+   <div><h3>Enes Kepir</h3><p>Kameraman ve içerik üreticisi. Videolarımızın çekimi ve kurgusu ondan. <a href="https://www.instagram.com/dr.kameraman/" target="_blank" rel="noopener">@dr.kameraman</a></p></div>
+   <div><h3>Esra Kepir</h3><p>Sınıf öğretmeni. Sınıftan eve, hayatın her halinden anlatacakları var.</p></div>
+  </div>
+  <div class="tags"><span>#okurkenevlenmek</span><span>#evlilik</span><span>#aile</span><span>#sevgi</span><span>#trttürk</span></div>
+ </div>
+</section>
+
+<footer><div class="wrap"><img src="img/logo.png" alt="enes & esra"><span>Son güncelleme 17.12.2026 11:34</span></div></footer>
+
+<script>
+{
+for(const b of document.querySelectorAll('.arr button'))b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'})});
+for(const r of document.querySelectorAll('.rail')){r.tabIndex=0;r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8,behavior:'smooth'})}})}
+}
+</script>
+</body>
+</html>
