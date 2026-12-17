@@ -99,12 +99,49 @@ PAGES = [
  ('index.html', '/', 'home', 'Enes ve Esra · Evlilik zor değil', 'Enes ve Esra: okurken evlenen bir çift. Evliliğin sanıldığı kadar zor olmadığını, ev hayatını ve aile ilişkilerini samimi sohbetlerle anlatıyoruz.',
   HDR + '\n' + sec('kanallar') + sec('hadisler') + sec('korkular')),
  ('sohbetlerimiz/index.html', '/sohbetlerimiz/', 'sohbetlerimiz', 'Sohbetlerimiz · Enes ve Esra', 'Enes ve Esra YouTube sohbetleri, kısa kesitler, Instagram Reels videoları ve TRT Türk Benim Güzel Ailem bölümleri.',
-  phd('Sohbetlerimiz', 'Çay eşliğinde uzun sohbetler, kısa kesitler, Instagram Reels ve TRT Türk bölümlerimiz.', 'Sohbetlerimiz') + sec('youtube') + sec('trt') + sec('instagram')),
+  phd('Sohbetlerimiz', 'Çay eşliğinde uzun sohbetler, kısa kesitler, Instagram Reels ve TRT Türk bölümlerimiz.', 'Sohbetlerimiz').replace('</p></div></header>', '</p>{{KCHIPS}}</div></header>') + sec('youtube') + sec('trt') + sec('instagram')),
  ('testler/index.html', '/testler/', 'testler', 'Testler · Evliliğe hazır mısın, çift testi, soru kartları · Enes ve Esra', 'Evliliğe hazır mısın testi, eşini ne kadar tanıyorsun çift testi, çiftler için soru kartları, sevgi dili ve tartışma tarzı testleri, sade düğün hesaplayıcı ve evlilik yolculuğu rehberi.',
   phd('Testler', 'Kendini tanı, eşinle oyna, birlikte cevaplayın, sade bir başlangıcı hesaplayın. Hepsi ücretsiz, hiçbir yere kayıt olmadan.', 'Testler') + re.sub(r'  <h2 style="text-align:center">Kendini <i>test et</i></h2>\n  <p class="lead"[^\n]*\n', '', sec('testler'), count=1)),
  ('hakkimizda/index.html', '/hakkimizda/', 'hakkimizda', 'Hakkımızda · Enes ve Esra', 'Okurken evlenen Enes ve Esra kimdir? Sık sorulan sorular ve bize soru sormanın yolu.',
   phd('Hakkımızda', 'Okurken evlendik, birlikte mezun olduk. Şimdi evliliğin zor olmadığını kendi hayatımızdan anlatıyoruz.', 'Hakkımızda') + sec('biz') + sec('sss') + sec('soru')),
 ]
+
+# ---------- Konu sayfaları (konular.json) ----------
+KON = json.load(open(os.path.join(HERE, 'konular.json'), encoding='utf-8'))
+tl = lambda s: s.replace('İ', 'i').replace('I', 'ı').lower()
+for k in KON:  # yeni videolar anahtar kelimeyle kendiliğinden eklenir
+    have = {x[0] for x in k['videolar']}
+    for v in sorted(allv, key=lambda v: v['pub'], reverse=True):
+        if v['id'] not in have and any(w in tl(v['title']) for w in k['anahtar']):
+            k['videolar'].insert(0, [v['id'], nice(v['title']), 1 if v['short'] else 0]); have.add(v['id'])
+vurl = lambda i, s: f'https://www.youtube.com/{"shorts/" if s else "watch?v="}{i}'
+OK_IC = '<svg class="ic" aria-hidden="true"><use href="#i-heart-sm"/></svg>'
+def kvid(lst, s):
+    return ''.join(f'<a href="{vurl(i, s)}" target="_blank" rel="noopener"><span class="t"><img src="/img/yt/{esc(i)}.jpg" alt="" loading="lazy"><span class="pl"></span></span><b>{esc(t)}</b></a>'
+                   for i, t, sh in lst if sh == s and os.path.exists(os.path.join(HERE, 'img/yt', i + '.jpg')))
+CURA = ' aria-current="page"'
+def kchips(cur=None):
+    return '<div class="kn-chips" role="navigation" aria-label="Konular">' + ''.join(
+        f'<a href="/konular/{k["slug"]}/">{esc(k["ad"])}</a>' for k in KON if k['slug'] != cur) + '</div>'
+def kphd(t, d, crumb):
+    return f'<header class="band phd"><div class="wrap"><span class="crumb"><a href="/">Ana sayfa</a> / {crumb}</span><h1>{esc(t)}</h1><p>{esc(d)}</p></div></header>\n'
+for k in KON:
+    L, S = kvid(k['videolar'], 0), kvid(k['videolar'], 1)
+    body = (kphd(k['ad'], k['ozet'], '<a href="/konular/">Konular</a>')
+            + '<section class="band light kn" id="konu"><div class="wrap">\n'
+            + f'<div class="kn-top"><div><p class="kn-giris">{esc(k["giris"])}</p><ul class="kn-pts">'
+            + ''.join(f'<li>{OK_IC}<span>{esc(m)}</span></li>' for m in k['maddeler']) + '</ul></div>'
+            + f'<aside class="kn-cta"><b>Kendine bir bak</b><a class="btn g" href="{k["arac"][0]}">{esc(k["arac"][1])}</a>'
+            + '<span>Aklında başka bir soru mu var?</span><a class="btn w" href="/hakkimizda/#soru">Bize sor</a></aside></div>\n'
+            + (f'<h2 class="kn-h">Bu konudaki sohbetlerimiz</h2><div class="kn-long">{L}</div>' if L else '')
+            + (f'<h2 class="kn-h">Kısa kesitler</h2><div class="kn-sh">{S}</div>' if S else '')
+            + '<h2 class="kn-h">Diğer konular</h2>' + kchips(k['slug']) + '\n</div></section>\n')
+    PAGES.append((f'konular/{k["slug"]}/index.html', f'/konular/{k["slug"]}/', 'sohbetlerimiz', k['baslik'] + ' · Enes ve Esra', k['ozet'], body))
+hub = ''.join(f'<a class="kn-card" href="/konular/{k["slug"]}/"><span class="t"><img src="/img/yt/{esc(next(i for i, t, s in k["videolar"] if not s))}.jpg" alt="" loading="lazy"></span>'
+              f'<b>{esc(k["ad"])}</b><small>{esc(k["ozet"])}</small><em>{len(k["videolar"])} video</em></a>' for k in KON)
+PAGES.append(('konular/index.html', '/konular/', 'sohbetlerimiz', 'Konular · Evlilik üzerine sohbetler · Enes ve Esra', 'Okurken evlenmek, nişanlılık süreci, sade düğün ve evlilikte iletişim. Enes ve Esra videoları konulara göre.',
+              kphd('Konular', 'Videolarımızı konulara göre ayırdık. Merak ettiğin konuyu seç, ilgili bütün sohbetleri bir arada gör.', 'Konular')
+              + f'<section class="band light kn"><div class="wrap"><div class="kn-hub">{hub}</div></div></section>\n'))
 fix = lambda x: re.sub(r'(src|poster|href)="(img|video|font|css|js)/', r'\1="/\2/', x).replace('url(font/', 'url(/font/').replace('url(img/', 'url(/img/')
 for out, path, key, title, desc, body in PAGES:
     h = (HEAD.replace('<title>Enes ve Esra</title>', f'<title>{esc(title)}</title>')
@@ -115,7 +152,7 @@ for out, path, key, title, desc, body in PAGES:
     sd = SIDE
     for k in ('home', 'sohbetlerimiz', 'testler', 'hakkimizda'):
         sd = sd.replace('{{CUR_%s}}' % k, ' aria-current="page"' if k == key else '')
-    pg = fix(h + sd + '\n\n' + body + '\n' + TAIL)
+    pg = fix(h + sd + '\n\n' + body.replace('{{KCHIPS}}', kchips()) + '\n' + TAIL)
     assert '{{' not in pg, (out, re.findall(r'\{\{[^}]+\}\}', pg)[:3])
     os.makedirs(os.path.dirname(os.path.join(HERE, out)) or HERE, exist_ok=True)
     open(os.path.join(HERE, out), 'w', encoding='utf-8').write(pg)

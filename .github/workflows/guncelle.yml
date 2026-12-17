@@ -4,7 +4,7 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
   push:
-    paths: ['template.html', 'build.py', 'instagram.json']
+    paths: ['template.html', 'build.py', 'instagram.json', 'konular.json']
 permissions:
   contents: write
 jobs:

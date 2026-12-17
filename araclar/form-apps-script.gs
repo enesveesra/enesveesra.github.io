@@ -6,10 +6,12 @@
 const TG_CHAT = '1916533229';
 
 function doPost(e) {
+  let d;
+  try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return cevap({ ok: false }); }
+  if (d.tur === 'ziyaret') return ziyaretKaydet(d);   // sayaç kilitsiz, hızlı
   const lock = LockService.getScriptLock();
   lock.tryLock(8000);
   try {
-    const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.hp) return cevap({ ok: true });            // spam tuzağı
     if (d.tur === 'soru') return soruKaydet(d);
     if (d.tur === 'test') return testKaydet(d);
@@ -41,6 +43,12 @@ function testKaydet(d) {
   return cevap({ ok: true });
 }
 
+function ziyaretKaydet(d) {
+  sayfa('Ziyaretler', ['Tarih', 'Sayfa', 'Yeni ziyaretçi', 'Nereden geldi', 'Cihaz'])
+    .appendRow([new Date(), temiz(d.sayfa, 80), d.yeni ? 1 : 0, temiz(d.kaynak, 40), temiz(d.cihaz, 12)]);
+  return cevap({ ok: true });
+}
+
 /** Sitede göstermek için özet: /exec?ozet=1 */
 function doGet(e) {
   const sh = SpreadsheetApp.getActive().getSheetByName('Testler');
@@ -60,15 +68,21 @@ function haftalikOzet() {
   const ss = SpreadsheetApp.getActive(), hafta = Date.now() - 7 * 864e5;
   const say = (ad) => { const sh = ss.getSheetByName(ad); if (!sh || sh.getLastRow() < 2) return [];
     return sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues().filter(r => new Date(r[0]).getTime() > hafta); };
-  const s = say('Sorular'), t = say('Testler'), g = {};
+  const s = say('Sorular'), t = say('Testler'), z = say('Ziyaretler'), g = {};
   t.forEach(r => { const x = g[r[1]] || (g[r[1]] = [0, 0]); x[0]++; x[1] += Number(r[3]) || 0; });
-  telegram('📊 Haftalık özet\n\nYeni soru: ' + s.length + '\nTest çözen: ' + t.length + '\n' +
+  const say2 = (rows, i) => { const o = {}; rows.forEach(r => { if (r[i]) o[r[i]] = (o[r[i]] || 0) + 1; });
+    return Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => '• ' + k + ': ' + n).join('\n'); };
+  const yeni = z.filter(r => r[2] == 1), tel = yeni.filter(r => r[4] === 'Telefon').length;
+  telegram('📊 Haftalık özet\n\n👀 Ziyaretçi: ' + yeni.length + ' (sayfa görüntüleme: ' + z.length + ')\n📱 Telefondan: %' + (yeni.length ? Math.round(tel / yeni.length * 100) : 0) +
+    '\n\nEn çok bakılan sayfalar:\n' + (say2(z, 1) || '-') + '\n\nNereden geldiler:\n' + (say2(yeni, 3) || '-') +
+    '\n\n💌 Yeni soru: ' + s.length + '\n🧪 Test çözen: ' + t.length + '\n' +
     Object.entries(g).map(([k, [n, p]]) => '• ' + k + ': ' + n + ' kişi, ortalama %' + Math.round(p / n)).join('\n'));
 }
 
 function kurulum() {
   sayfa('Sorular', ['Tarih', 'Soru', 'Rumuz', 'Durum', 'Yaş', 'Videoda kullanılabilir', 'Sayfa']);
   sayfa('Testler', ['Tarih', 'Test', 'Sonuç', 'Puan']);
+  sayfa('Ziyaretler', ['Tarih', 'Sayfa', 'Yeni ziyaretçi', 'Nereden geldi', 'Cihaz']);
   ScriptApp.getProjectTriggers().forEach(x => ScriptApp.deleteTrigger(x));
   ScriptApp.newTrigger('haftalikOzet').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(9).create();
   telegram('✅ Enes ve Esra soru formu bağlandı. Yeni sorular buraya gelecek.');
