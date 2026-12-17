@@ -13,7 +13,7 @@
 <link rel="icon" href="img/biz.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Mayeka;src:url(font/mayeka-bold.otf) format("opentype");font-weight:700;font-display:swap}
 @font-face{font-family:Mayeka;src:url(font/mayeka-regular.otf) format("opentype");font-weight:400;font-display:swap}
@@ -100,6 +100,155 @@ h3.sub{font:700 26px Mayeka,Outfit,sans-serif;margin:0 0 6px}
 .duo p{margin:6px 0 0;color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .tags span{background:#ffffff14;border-radius:999px;padding:8px 16px;font-size:15px}
+/* HADIS */
+.hadis{background:linear-gradient(180deg,var(--deep),#12022a);text-align:center;position:relative;overflow:hidden}
+.hadis::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,#b5189f44,transparent);pointer-events:none}
+.hadis .wrap{position:relative;max-width:980px}
+.hadis .ey{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--neon)}
+.hslide{display:grid}
+.hslide figure{grid-area:1/1;margin:0;opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s;pointer-events:none}
+.hslide figure.on{opacity:1;transform:none;pointer-events:auto}
+.hslide blockquote{font:400 italic clamp(24px,3.4vw,40px)/1.3 Fraunces,Georgia,serif;margin:22px auto 0;max-width:30ch;color:#fff;text-wrap:balance}
+.hslide blockquote::before{content:"\201C"}.hslide blockquote::after{content:"\201D"}
+.hslide figcaption{margin-top:16px;color:var(--soft);font-size:15px}
+.hdots{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.hdots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;background:#ffffff40;cursor:pointer;transition:all .3s}
+.hdots button.on{width:30px;background:var(--neon)}
+/* KORKULAR */
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.flip{perspective:1200px;height:270px;cursor:pointer;outline:none}
+.flip .fx{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip:hover .fx,.flip.on .fx,.flip:focus-visible .fx{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.flip .f{background:#ffffff0d;border:1px solid #ffffff1f}
+.flip:hover .f,.flip:focus-visible .f{border-color:var(--neon)}
+.flip .f small{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--soft)}
+.flip .f q{font:400 italic clamp(23px,2vw,27px)/1.2 Fraunces,Georgia,serif;margin-top:auto}
+.flip .f .hint{margin-top:18px;font-size:14px;color:var(--neon);font-weight:600}
+.flip .b{transform:rotateY(180deg);background:linear-gradient(150deg,var(--mag),var(--pur));box-shadow:0 0 30px #ff5fe355}
+.flip .b b{font:700 24px/1.05 Mayeka,Outfit,sans-serif}
+.flip .b p{margin:10px 0 0;font-size:16px;line-height:1.45;color:#ffe9fb}
+.flip .b a{margin-top:auto;display:inline-flex;gap:8px;font-weight:600;font-size:15px;background:#ffffff26;padding:9px 16px;border-radius:99px;width:max-content;text-decoration:none}
+.flip .b a:hover{background:#ffffff40}
+/* SORU */
+.ask .box{color:#fff;--soft:#f1e2ff;background:radial-gradient(120% 120% at 100% 0%,var(--mag),var(--pur) 50%,var(--deep2) 90%);border-radius:32px;padding:clamp(36px,6vw,72px) clamp(22px,5vw,64px);text-align:center;box-shadow:0 0 0 2px #ff5fe355,0 0 60px #b5189f44}
+.ask .lead{margin:0 auto 28px;color:#f1e2ff}
+.typed{font:400 italic clamp(22px,2.8vw,32px) Fraunces,Georgia,serif;color:#fff;min-height:1.4em;margin:6px 0 18px}
+.typed::after{content:"";display:inline-block;width:2px;height:1em;background:var(--neon);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ask .btns{justify-content:center}
+@media(prefers-reduced-motion:reduce){.flip .fx,.hslide figure{transition:none}.typed::after{animation:none}}
+/* v6: açık bölümler + zengin video kartları */
+.light{background:#fbf4ec;color:#2a0656;--soft:#5a4a6e;--ink:#2a0656;color-scheme:light}
+.light h2 i{color:var(--mag);font-weight:400}
+.light .ask .box h2 i,.ask .box h2 i{color:#ffb8f2}
+.light .flip .f{background:#fff;border:1px solid #2a065618;box-shadow:0 18px 40px -26px #2a065666}
+.light .flip .f q{color:#2a0656}
+.light .flip .f .hint{color:var(--mag)}
+.light .flip:hover .f{border-color:var(--mag)}
+.light .duo div{background:#fff;box-shadow:0 18px 40px -30px #2a065666}
+.light .tags span{background:#2a06560f}
+.light .arr button{background:#2a065614;color:#2a0656}
+.light .arr button:hover{background:var(--mag);color:#fff}
+.igl{background:linear-gradient(160deg,#fdeef8,#f3ebff);color:#2a0656;--soft:#5a4a6e;color-scheme:light}
+.ythead{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(36px,5vw,60px)}
+@media(max-width:860px){.ythead{grid-template-columns:1fr}}
+.ythead .lead{margin-bottom:22px}
+.chipsY{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chipsY span{background:#ffffff14;border:1px solid #ffffff1f;border-radius:99px;padding:8px 14px;font-size:14.5px}
+.chipsY b{font-weight:800}
+.feat{position:relative;display:block;border-radius:26px;overflow:hidden;text-decoration:none;box-shadow:0 0 0 2px #ff5fe355,0 30px 80px -30px #b5189fbb}
+.feat img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.feat:hover img{transform:scale(1.04)}
+.feat .ov{position:absolute;inset:auto 0 0 0;padding:70px 26px 22px;background:linear-gradient(transparent,#0c0118ee)}
+.feat .badge{display:inline-block;background:var(--neon);color:#2a0656;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.feat b{display:block;font:800 clamp(20px,2.3vw,30px)/1.15 Outfit,sans-serif;margin-top:10px;color:#fff}
+.feat small{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:#f1e2ff;font-size:15px}
+.bigpl{position:absolute;left:50%;top:42%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#ffffffee;box-shadow:0 0 0 10px #ffffff33,0 0 40px #ff5fe3aa;transition:transform .3s}
+.bigpl::after{content:"";position:absolute;left:33px;top:25px;border-left:26px solid var(--mag);border-top:17px solid transparent;border-bottom:17px solid transparent}
+.feat:hover .bigpl{transform:scale(1.1)}
+small svg{width:15px;height:15px;flex:none}
+.lv .th{position:relative;border-radius:16px;overflow:hidden;background:#2a0656}
+.lv .th img{border-radius:0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lv:hover .th img{transform:scale(1.06);outline:0}
+.lv:hover .th{box-shadow:0 0 0 3px var(--neon),0 0 30px #ff5fe366}
+.lv small{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.sh{border-radius:18px;overflow:hidden;background:#2a0656;box-shadow:0 14px 34px -18px #000c}
+.sh img{border-radius:0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sh:hover img{transform:scale(1.06);outline:0}
+.sh:hover{box-shadow:0 0 0 3px var(--neon),0 0 30px #ff5fe366}
+.sh .cap{position:absolute;inset:auto 0 0 0;padding:60px 12px 12px;background:linear-gradient(transparent,#0c0118f0)}
+.sh .cap b{margin:0;color:#fff;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sh .cap small{display:inline-flex;align-items:center;gap:5px;margin-top:6px;color:#f1e2ff;font-size:13.5px;font-weight:600}
+.igprof{display:flex;align-items:center;gap:clamp(16px,3vw,32px);flex-wrap:wrap;background:#fff;border-radius:26px;padding:clamp(18px,3vw,28px);box-shadow:0 20px 50px -30px #2a065666;margin-bottom:26px}
+.igprof .av{width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;object-fit:cover;padding:4px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.igprof .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block}
+.igprof .who{margin-right:auto}
+.igprof .who b{display:block;font-size:22px;font-weight:800}
+.igprof .who span{display:block;color:#5a4a6e;font-size:15.5px}
+.iggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.iggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.iggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* başlık arka plan videosu */
+header{position:relative;isolation:isolate}
+header .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.38;filter:saturate(.85) blur(1.5px);transform:scale(1.04)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1c0438f2 0%,#2a0656c4 42%,#560dad70 75%,#b5189f55 100%),linear-gradient(180deg,transparent 55%,#1c0438 100%)}
+@media(prefers-reduced-motion:reduce){header .bgv{display:none}}
+/* TEST */
+.quiz{background:radial-gradient(90% 120% at 0% 0%,#7a1cc0,transparent 60%),radial-gradient(80% 120% at 100% 100%,var(--mag),transparent 60%),#1c0438}
+.qbox{max-width:760px;margin:0 auto;background:#ffffff10;border:1px solid #ffffff22;border-radius:28px;padding:clamp(22px,4vw,44px);backdrop-filter:blur(6px)}
+.qbar{height:6px;background:#ffffff1c;border-radius:9px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),#a77bff);transition:width .4s}
+.qn{font-size:14px;color:var(--soft);font-weight:600;letter-spacing:.08em}
+.qq{font:700 clamp(22px,2.6vw,30px)/1.25 Outfit,sans-serif;margin:8px 0 22px}
+.qo{display:grid;gap:10px}
+.qo button{text-align:left;font:500 17px Outfit,sans-serif;color:#fff;background:#ffffff12;border:1px solid #ffffff26;border-radius:16px;padding:16px 18px;cursor:pointer;transition:all .2s}
+.qo button:hover,.qo button:focus-visible{background:#ffffff22;border-color:var(--neon);outline:none;transform:translateX(4px)}
+.qres{text-align:center}
+.qres .emo{font-size:56px;line-height:1}
+.qres h3{font:700 clamp(30px,4vw,44px)/1.05 Mayeka,Outfit,sans-serif;margin:14px 0 10px}
+.qres p{color:#f1e2ff;max-width:52ch;margin:0 auto 24px}
+.qres .btns{justify-content:center}
+.btn.w{background:#ffffff1c;color:#fff;box-shadow:0 0 0 1px #ffffff44 inset}
+.qstart{text-align:center}
+.qstart p{color:#f1e2ff;margin:0 auto 24px;max-width:46ch}
+/* SADE BAŞLANGIÇ */
+.list2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.list2{grid-template-columns:1fr}}
+.lcol{background:#fff;border-radius:24px;padding:24px 24px 14px;box-shadow:0 20px 50px -32px #2a065677}
+.lcol h3{font:700 24px Mayeka,Outfit,sans-serif;margin:0 0 4px}
+.lcol>small{display:block;color:#5a4a6e;margin-bottom:12px}
+.lcol.later{background:#ffffff99;border:1px dashed #2a065633;box-shadow:none}
+.chk{display:flex;align-items:center;gap:12px;padding:11px 4px;border-top:1px solid #2a065612;cursor:pointer;font-size:16.5px;user-select:none}
+.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;border-radius:8px;border:2px solid #2a065640;display:grid;place-items:center;cursor:pointer;transition:all .2s;margin:0}
+.chk input:checked{background:linear-gradient(135deg,var(--mag),var(--pur));border-color:transparent}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked+span{text-decoration:line-through;color:#5a4a6e}
+.chk input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.lprog{display:flex;align-items:center;gap:16px;margin:0 0 22px;flex-wrap:wrap}
+.lprog .bar{flex:1;min-width:200px;height:12px;border-radius:9px;background:#2a065614;overflow:hidden}
+.lprog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--pur));transition:width .4s}
+.lprog b{font-weight:800}
+.lmsg{font-weight:600;color:var(--mag);min-height:1.5em}
+/* SSS */
+.faq{max-width:880px}
+.faq details{background:#fff;border-radius:20px;margin-bottom:12px;box-shadow:0 14px 40px -30px #2a065677;border:1px solid #2a06560f;transition:border-color .2s}
+.faq details[open]{border-color:#b5189f55}
+.faq summary{list-style:none;cursor:pointer;padding:20px 60px 20px 24px;font-weight:700;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#2a06560f;display:grid;place-items:center;font-size:20px;font-weight:600;transition:transform .3s,background .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--mag);color:#fff}
+.faq summary:focus-visible{outline:3px solid var(--mag);outline-offset:-3px;border-radius:20px}
+.faq .a{padding:0 24px 20px;color:#5a4a6e}
+.faq .a p{margin:0 0 12px}
+.faq .a a{color:var(--mag);font-weight:600;text-decoration:none}
+/* YILDÖNÜMÜ */
+.days{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px;background:linear-gradient(120deg,#b5189f33,#560dad33);border:1px solid #ff5fe355;border-radius:22px;padding:20px 26px}
+.days b{font:800 clamp(40px,5vw,60px)/1 Outfit,sans-serif;background:linear-gradient(90deg,#ff8ff0,#c99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.days span{font-size:18px;color:#f1e2ff}
+.days span strong{display:block;font:700 22px Mayeka,Outfit,sans-serif;color:#fff}
+.bizd{background:var(--deep2)}
 footer{background:#0c0118;color:var(--soft);font-size:14px;padding:26px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 footer img{height:22px;width:auto}
@@ -109,13 +258,16 @@ footer img{height:22px;width:auto}
 
 <nav><div class="wrap">
  <img src="img/logo.png" alt="enes & esra">
+ <a href="#korkular">Korkular</a>
+ <a href="#test">Test</a>
  <a href="#youtube">YouTube</a>
  <a href="#instagram">Instagram</a>
- <a href="#trt">TRT Türk</a>
- <a href="#biz">Biz</a>
+ <a href="#sss">SSS</a>
+ <a href="#soru">Bize sor</a>
 </div></nav>
 
 <header class="band">
+ <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="img/arka.jpg" aria-hidden="true"><source src="video/arka.mp4" type="video/mp4"></video>
  <div class="wrap">
   <div>
    <img class="logo" src="img/logo.png" alt="enes & esra">
@@ -132,37 +284,104 @@ footer img{height:22px;width:auto}
   <div class="ph"><img src="img/biz.jpg" alt="Enes ve Esra"><span>Merhaba, biz Enes ve Esra</span></div>
  </div>
  <div class="wrap stats">
-  <div><b>125.335</b><small>son 28 videoda toplam izlenme</small></div>
+  <div><b>125.370</b><small>son 28 videoda toplam izlenme</small></div>
   <div><b>22.120</b><small>en çok izlenen videomuz</small></div>
   <div><b class="m">TRT Türk</b><small>aile programına konuk olduk</small></div>
  </div>
 </header>
 
+<section class="band hadis" aria-label="Evlilikle ilgili hadisler">
+ <div class="wrap">
+  <span class="ey">Evlilik üzerine ayet ve hadisler</span>
+  <div class="hslide" id="hs">
+   <figure class="on"><blockquote>Sizin en hayırlınız, hanımlarına karşı en iyi davrananızdır.</blockquote><figcaption>Hadis-i şerif · Tirmizî, Radâ 11</figcaption></figure>
+   <figure><blockquote>Ey gençler topluluğu! Sizden evlenmeye gücü yeten evlensin. Çünkü evlilik gözü haramdan daha iyi korur, iffeti daha iyi muhafaza eder.</blockquote><figcaption>Hadis-i şerif · Buhârî, Nikâh 2 · Müslim, Nikâh 1</figcaption></figure>
+   <figure><blockquote>Bereket bakımından en büyük nikâh, masrafı en az olanıdır.</blockquote><figcaption>Hadis-i şerif · Ahmed b. Hanbel, Müsned VI, 82</figcaption></figure>
+   <figure><blockquote>Nikâh benim sünnetimdir. Kim benim sünnetimle amel etmezse benden değildir.</blockquote><figcaption>Hadis-i şerif · İbn Mâce, Nikâh 1</figcaption></figure>
+   <figure><blockquote>Dünya geçici bir faydalanmadır. Dünya nimetlerinin en hayırlısı salih eştir.</blockquote><figcaption>Hadis-i şerif · Müslim, Radâ 64</figcaption></figure>
+   <figure><blockquote>Dinini ve ahlâkını beğendiğiniz biri size evlenmek için gelirse onu evlendirin.</blockquote><figcaption>Hadis-i şerif · Tirmizî, Nikâh 3</figcaption></figure>
+   <figure><blockquote>Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranızda sevgi ve merhamet var etmesi de O'nun varlığının delillerindendir.</blockquote><figcaption>Ayet-i kerime · Rûm Sûresi 21</figcaption></figure>
+   <figure><blockquote>Rabbimiz! Bize gözümüzü aydınlatacak eşler ve nesiller bağışla, bizi takva sahiplerine önder kıl.</blockquote><figcaption>Dua · Furkân Sûresi 74</figcaption></figure>
+  </div>
+  <div class="hdots" id="hd"><button type="button" aria-label="1. hadis" class="on"></button><button type="button" aria-label="2. hadis"></button><button type="button" aria-label="3. hadis"></button><button type="button" aria-label="4. hadis"></button><button type="button" aria-label="5. hadis"></button><button type="button" aria-label="6. hadis"></button><button type="button" aria-label="7"></button><button type="button" aria-label="8"></button></div>
+ </div>
+</section>
+
+<section class="band korku light" id="korkular">
+ <div class="wrap">
+  <h2>Korkularla <i>yüzleşelim</i></h2>
+  <p class="lead">Evlenmeyi erteleyen cümleleri hepimiz duyduk. Kartın üstüne gel ya da dokun, arkasında bizim cevabımız ve o konudaki videomuz var.</p>
+  <div class="cards">
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>01</small><q>Önce okul bitsin, sonra evlenirsin</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Biz okurken evlendik</b><p>Evlilik derslere engel olmadı, aksine birbirimize destek olduk. Diplomalarımızı birlikte aldık.</p><a href="https://www.youtube.com/watch?v=lOzMva0nFqU" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>02</small><q>Ev tamamen dolmadan olmaz</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Ev bir günde dolmaz</b><p>Eksikleri birlikte, zamanla tamamlamak evliliğin en güzel taraflarından biri.</p><a href="https://www.youtube.com/shorts/SrMHzStfX_4" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>03</small><q>Düğün şart, borç olsa da yapılır</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Borçla başlama</b><p>Gösteriş için alınan borç yeni bir yuvanın en büyük yükü olur. Sade başlamak güzeldir.</p><a href="https://www.youtube.com/watch?v=BM2uig_Yvus" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>04</small><q>Önce hayatını yaşa</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Hayat evlilikle de yaşanır</b><p>Evlilik hayatın bitişi değil, paylaşılan yeni bir başlangıç.</p><a href="https://www.youtube.com/shorts/XyCVc57myRs" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>05</small><q>Her şey dört dörtlük olmalı</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Yolda tamamlanır</b><p>Kusursuz zamanı beklemek yerine yolda birlikte büyümek mümkün.</p><a href="https://www.youtube.com/shorts/XFdrFdQ4yBQ" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>06</small><q>El âlem ne der?</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Sizin hayatınız</b><p>Kararı başkalarının sesi değil, sizin huzurunuz belirlesin.</p><a href="https://www.youtube.com/shorts/ClvYv2xYHqk" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>07</small><q>Evlenince insan değişir</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Birlikte gelişirsiniz</b><p>Değişim korkulacak bir şey değil. Doğru kişiyle insan daha iyi bir hâline gelir.</p><a href="https://www.youtube.com/watch?v=F_OJsHuUlks" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+   <div class="flip" tabindex="0"><div class="fx"><div class="f"><small>08</small><q>Evlilik çok zor bir şey</q><span class="hint">Cevabımız ↻</span></div><div class="b"><b>Abartıldığı kadar değil</b><p>Emek ister ama korkutulduğu kadar değil. Sevgi, saygı ve konuşmak çoğu şeyi çözer.</p><a href="https://www.youtube.com/shorts/2Q1TniUakvA" target="_blank" rel="noopener">▶ Videoyu izle</a></div></div></div>
+  </div>
+ </div>
+</section>
+
 <section class="band yt" id="youtube">
  <div class="wrap">
-  <h2>YouTube <i>kanalımız</i></h2>
+  <div class="ythead">
+   <div>
+    <h2>YouTube <i>kanalımız</i></h2>
+    <p class="lead">Çay eşliğinde uzun sohbetler, evlilik üzerine merak edilenler, vlog'lar ve TRT bölümleri.</p>
+    <div class="chipsY"><span><b>28</b> video</span><span><b>125.370</b> izlenme</span><span>Haftalık yeni Shorts</span></div>
+    <a class="btn y" href="https://www.youtube.com/channel/UCjkFPfE-cy4BMkpR-ixLvlA?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>Abone ol</a>
+   </div>
+   <a class="feat" href="https://www.youtube.com/watch?v=lOzMva0nFqU" target="_blank" rel="noopener"><img src="img/yt/lOzMva0nFqU.jpg" alt=""><div class="ov"><span class="badge">★ En çok izlenen</span><b>Okurken evlenmek hakkında merak ettikleriniz!</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>22.120 izlenme</small></div><span class="bigpl"></span></a>
+  </div>
   <div class="ctl">
    <div><h3 class="sub">Videolarımız</h3><p class="lead">Uzun sohbetler, vlog'lar ve program bölümleri.</p></div>
    <div class="arr"><button type="button" data-r="lr" data-d="-1" aria-label="Önceki">‹</button><button type="button" data-r="lr" data-d="1" aria-label="Sonraki">›</button></div>
   </div>
-  <div class="lrail rail" id="lr"><a class="lv" href="https://www.youtube.com/watch?v=35--Y4LOBl8" target="_blank" rel="noopener"><img src="img/yt/35--Y4LOBl8.jpg" alt="" loading="lazy"><span class="pl"></span><b>EVLİLİK SÜRECİNE DÖNSEK BUNLARI YAPMAZDIK | Evliliği kolaylaştırmak |</b><small>968 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=BM2uig_Yvus" target="_blank" rel="noopener"><img src="img/yt/BM2uig_Yvus.jpg" alt="" loading="lazy"><span class="pl"></span><b>EVLİLİĞİN İLK HATASI: BORÇLA BAŞLAMAK</b><small>1.713 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=jXFKxS3bJtU" target="_blank" rel="noopener"><img src="img/yt/jXFKxS3bJtU.jpg" alt="" loading="lazy"><span class="pl"></span><b>TRT AİLE PROGRAMI 2. BÖLÜM SİZLERLE - ENES VE ESRA</b><small>2.520 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=nLAyU_MmCUQ" target="_blank" rel="noopener"><img src="img/yt/nLAyU_MmCUQ.jpg" alt="" loading="lazy"><span class="pl"></span><b>TRT TÜRK AİLE PROGRAMI - ENES VE ESRA- FULL</b><small>7.193 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=DHdAOqZTrDs" target="_blank" rel="noopener"><img src="img/yt/DHdAOqZTrDs.jpg" alt="" loading="lazy"><span class="pl"></span><b>ERKEK GÖZÜYLE EVLİLİK | İlişkilerde Beklenti Neden Tehlikelidir?</b><small>820 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=JGSWRO615Hs" target="_blank" rel="noopener"><img src="img/yt/JGSWRO615Hs.jpg" alt="" loading="lazy"><span class="pl"></span><b>ERKEK GÖZÜYLE EVLİLİK | Sorunu Çözmeye Çalışırken Kaybediyoruz!</b><small>995 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=n_VOIIKGJGY" target="_blank" rel="noopener"><img src="img/yt/n_VOIIKGJGY.jpg" alt="" loading="lazy"><span class="pl"></span><b>NİŞANLILIK SÜRECİ NEDEN ZORLAŞIYOR ? (Bunları Yaparsan…)</b><small>4.085 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=tjC7smHb0Nk" target="_blank" rel="noopener"><img src="img/yt/tjC7smHb0Nk.jpg" alt="" loading="lazy"><span class="pl"></span><b>ÖĞRENCİYKEN EVLENMEYE NASIL KARAR VERDİK?</b><small>5.348 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=FtCnFTARIAU" target="_blank" rel="noopener"><img src="img/yt/FtCnFTARIAU.jpg" alt="" loading="lazy"><span class="pl"></span><b>Ramazan’da Hedeflerim | Bu Ay Kendime Ne Söz Verdim? 🌙</b><small>1.471 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=F_OJsHuUlks" target="_blank" rel="noopener"><img src="img/yt/F_OJsHuUlks.jpg" alt="" loading="lazy"><span class="pl"></span><b>Evlenince İnsan Değişir mi? | Enes &amp; Esra ile Çay Sohbetleri ☕</b><small>5.383 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=lOzMva0nFqU" target="_blank" rel="noopener"><img src="img/yt/lOzMva0nFqU.jpg" alt="" loading="lazy"><span class="pl"></span><b>OKURKEN EVLENMEK HAKKINDA MERAK ETTİKLERİNİZ!</b><small>22.120 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=q4bXSbnFUUY" target="_blank" rel="noopener"><img src="img/yt/q4bXSbnFUUY.jpg" alt="" loading="lazy"><span class="pl"></span><b>3...2...1 KAYIT | YENİDEN BAŞLIYORUZ | VİDEOLARI NEDEN SİLDİK?</b><small>8.710 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=sEjaMSHg0iw" target="_blank" rel="noopener"><img src="img/yt/sEjaMSHg0iw.jpg" alt="" loading="lazy"><span class="pl"></span><b>YENİ YILIN İLK VLOGU (Sessiz vlog)</b><small>4.083 izlenme</small></a></div>
+  <div class="lrail rail" id="lr"><a class="lv" href="https://www.youtube.com/watch?v=35--Y4LOBl8" target="_blank" rel="noopener"><div class="th"><img src="img/yt/35--Y4LOBl8.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Evlilik sürecine dönsek bunları yapmazdık · Evliliği kolaylaştırmak</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>969 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=BM2uig_Yvus" target="_blank" rel="noopener"><div class="th"><img src="img/yt/BM2uig_Yvus.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Evliliğin ilk hatası: borçla başlamak</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>1.713 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=jXFKxS3bJtU" target="_blank" rel="noopener"><div class="th"><img src="img/yt/jXFKxS3bJtU.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>TRT aile programı 2. bölüm sizlerle - Enes ve Esra</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>2.520 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=nLAyU_MmCUQ" target="_blank" rel="noopener"><div class="th"><img src="img/yt/nLAyU_MmCUQ.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>TRT Türk aile programı - Enes ve Esra- full</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>7.195 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=DHdAOqZTrDs" target="_blank" rel="noopener"><div class="th"><img src="img/yt/DHdAOqZTrDs.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Erkek gözüyle evlilik · İlişkilerde Beklenti Neden Tehlikelidir?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>820 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=JGSWRO615Hs" target="_blank" rel="noopener"><div class="th"><img src="img/yt/JGSWRO615Hs.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Erkek gözüyle evlilik · Sorunu Çözmeye Çalışırken Kaybediyoruz!</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>995 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=n_VOIIKGJGY" target="_blank" rel="noopener"><div class="th"><img src="img/yt/n_VOIIKGJGY.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Nişanlılık süreci neden zorlaşıyor ? (bunları yaparsan…)</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>4.086 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=tjC7smHb0Nk" target="_blank" rel="noopener"><div class="th"><img src="img/yt/tjC7smHb0Nk.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Öğrenciyken evlenmeye nasıl karar verdik?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>5.348 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=FtCnFTARIAU" target="_blank" rel="noopener"><div class="th"><img src="img/yt/FtCnFTARIAU.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Ramazan’da Hedeflerim · Bu Ay Kendime Ne Söz Verdim? 🌙</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>1.471 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=F_OJsHuUlks" target="_blank" rel="noopener"><div class="th"><img src="img/yt/F_OJsHuUlks.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>Evlenince İnsan Değişir mi? · Enes &amp; Esra ile Çay Sohbetleri ☕</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>5.383 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=q4bXSbnFUUY" target="_blank" rel="noopener"><div class="th"><img src="img/yt/q4bXSbnFUUY.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>3...2...1 kayıt · Yeniden başlıyoruz · Videoları neden sildik?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>8.710 izlenme</small></a><a class="lv" href="https://www.youtube.com/watch?v=sEjaMSHg0iw" target="_blank" rel="noopener"><div class="th"><img src="img/yt/sEjaMSHg0iw.jpg" alt="" loading="lazy"><span class="pl"></span></div><b>YENİ YILIN İLK VLOGU (Sessiz vlog)</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>4.083 izlenme</small></a></div>
   <div class="ctl">
    <div><h3 class="sub">Shorts</h3><p class="lead">Kısa kesitler. Kanala yüklendikçe burada da görünür.</p></div>
    <div class="arr"><button type="button" data-r="ytr" data-d="-1" aria-label="Önceki">‹</button><button type="button" data-r="ytr" data-d="1" aria-label="Sonraki">›</button></div>
   </div>
-  <div class="rail" id="ytr"><a class="sh" href="https://www.youtube.com/shorts/HZGHGyVkl38" target="_blank" rel="noopener"><img src="img/yt/HZGHGyVkl38.jpg" alt="" loading="lazy"><span class="pl"></span><b>Eşimin telefon şifresini bilmeli miyim?</b><small>6.580 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/SrMHzStfX_4" target="_blank" rel="noopener"><img src="img/yt/SrMHzStfX_4.jpg" alt="" loading="lazy"><span class="pl"></span><b>EV BİR GÜNDE DOLMAK ZORUNDA MI?</b><small>15.936 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/y_jC8gqytgg" target="_blank" rel="noopener"><img src="img/yt/y_jC8gqytgg.jpg" alt="" loading="lazy"><span class="pl"></span><b>BİRAZ DA YAPAY ZEKA ZEKANIN FAYDALARINI KONUŞALIM 😅</b><small>817 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/Xa-mBqo65dI" target="_blank" rel="noopener"><img src="img/yt/Xa-mBqo65dI.jpg" alt="" loading="lazy"><span class="pl"></span><b>Trt Türk - Günü küs bitirmeyin!</b><small>1.776 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/IJrwTHJC0I4" target="_blank" rel="noopener"><img src="img/yt/IJrwTHJC0I4.jpg" alt="" loading="lazy"><span class="pl"></span><b>Evlilik akademik başarıya engel mi?</b><small>8.261 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/V8NWuYzdNAw" target="_blank" rel="noopener"><img src="img/yt/V8NWuYzdNAw.jpg" alt="" loading="lazy"><span class="pl"></span><b>Eşinle tartışınca ilk kime anlatırsın?</b><small>2.058 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/T7FkDmtU0MU" target="_blank" rel="noopener"><img src="img/yt/T7FkDmtU0MU.jpg" alt="" loading="lazy"><span class="pl"></span><b>BU AKŞAM TRT TÜRK EKRANLARINDAYIZ!!!</b><small>2.273 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/ClvYv2xYHqk" target="_blank" rel="noopener"><img src="img/yt/ClvYv2xYHqk.jpg" alt="" loading="lazy"><span class="pl"></span><b>EL ALEM NE DER?</b><small>1.555 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/LzxRe49HcaM" target="_blank" rel="noopener"><img src="img/yt/LzxRe49HcaM.jpg" alt="" loading="lazy"><span class="pl"></span><b>Erkekle Kadın Aynı Süreci Yaşamıyor!</b><small>1.647 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/Suv6jlhHoxM" target="_blank" rel="noopener"><img src="img/yt/Suv6jlhHoxM.jpg" alt="" loading="lazy"><span class="pl"></span><b>Sizin en hayırlınız, eşine (ailesine) karşı en iyi davrananınızdır.</b><small>986 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/XFdrFdQ4yBQ" target="_blank" rel="noopener"><img src="img/yt/XFdrFdQ4yBQ.jpg" alt="" loading="lazy"><span class="pl"></span><b>Sizce her şey dört dörtlük mü olmalı yoksa yoldaykende tamamlamak mümkün mü?</b><small>1.569 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/2Q1TniUakvA" target="_blank" rel="noopener"><img src="img/yt/2Q1TniUakvA.jpg" alt="" loading="lazy"><span class="pl"></span><b>Evlilik abartıldığı kadar zor mu?</b><small>2.075 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/UHF8H7dM_i0" target="_blank" rel="noopener"><img src="img/yt/UHF8H7dM_i0.jpg" alt="" loading="lazy"><span class="pl"></span><b>Sosyal medyanın olumlu etkileri🤌🤌🤌.</b><small>3.670 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/XyCVc57myRs" target="_blank" rel="noopener"><img src="img/yt/XyCVc57myRs.jpg" alt="" loading="lazy"><span class="pl"></span><b>Neden evlenmek isteyen gençlere hayatını yaşa diyoruz?</b><small>2.364 izlenme</small></a><a class="sh" href="https://www.youtube.com/shorts/VSXctOjvebA" target="_blank" rel="noopener"><img src="img/yt/VSXctOjvebA.jpg" alt="" loading="lazy"><span class="pl"></span><b>Kadınlar ne söyler erkekler ne anlar 🥲🙃😅</b><small>8.359 izlenme</small></a></div>
+  <div class="rail" id="ytr"><a class="sh" href="https://www.youtube.com/shorts/HZGHGyVkl38" target="_blank" rel="noopener"><img src="img/yt/HZGHGyVkl38.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Eşimin telefon şifresini bilmeli miyim?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>6.608</small></div></a><a class="sh" href="https://www.youtube.com/shorts/SrMHzStfX_4" target="_blank" rel="noopener"><img src="img/yt/SrMHzStfX_4.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Ev bir günde dolmak zorunda mı?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>15.936</small></div></a><a class="sh" href="https://www.youtube.com/shorts/y_jC8gqytgg" target="_blank" rel="noopener"><img src="img/yt/y_jC8gqytgg.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Biraz da yapay zeka zekanın faydalarını konuşalım 😅</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>818</small></div></a><a class="sh" href="https://www.youtube.com/shorts/Xa-mBqo65dI" target="_blank" rel="noopener"><img src="img/yt/Xa-mBqo65dI.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Trt Türk - Günü küs bitirmeyin!</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>1.776</small></div></a><a class="sh" href="https://www.youtube.com/shorts/IJrwTHJC0I4" target="_blank" rel="noopener"><img src="img/yt/IJrwTHJC0I4.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Evlilik akademik başarıya engel mi?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>8.261</small></div></a><a class="sh" href="https://www.youtube.com/shorts/V8NWuYzdNAw" target="_blank" rel="noopener"><img src="img/yt/V8NWuYzdNAw.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Eşinle tartışınca ilk kime anlatırsın?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>2.060</small></div></a><a class="sh" href="https://www.youtube.com/shorts/T7FkDmtU0MU" target="_blank" rel="noopener"><img src="img/yt/T7FkDmtU0MU.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Bu akşam TRT Türk ekranlarındayız!!!</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>2.273</small></div></a><a class="sh" href="https://www.youtube.com/shorts/ClvYv2xYHqk" target="_blank" rel="noopener"><img src="img/yt/ClvYv2xYHqk.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>El alem ne der?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>1.555</small></div></a><a class="sh" href="https://www.youtube.com/shorts/LzxRe49HcaM" target="_blank" rel="noopener"><img src="img/yt/LzxRe49HcaM.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Erkekle Kadın Aynı Süreci Yaşamıyor!</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>1.647</small></div></a><a class="sh" href="https://www.youtube.com/shorts/Suv6jlhHoxM" target="_blank" rel="noopener"><img src="img/yt/Suv6jlhHoxM.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Sizin en hayırlınız, eşine (ailesine) karşı en iyi davrananınızdır.</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>986</small></div></a><a class="sh" href="https://www.youtube.com/shorts/XFdrFdQ4yBQ" target="_blank" rel="noopener"><img src="img/yt/XFdrFdQ4yBQ.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Sizce her şey dört dörtlük mü olmalı yoksa yoldaykende tamamlamak mümkün mü?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>1.569</small></div></a><a class="sh" href="https://www.youtube.com/shorts/2Q1TniUakvA" target="_blank" rel="noopener"><img src="img/yt/2Q1TniUakvA.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Evlilik abartıldığı kadar zor mu?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>2.075</small></div></a><a class="sh" href="https://www.youtube.com/shorts/UHF8H7dM_i0" target="_blank" rel="noopener"><img src="img/yt/UHF8H7dM_i0.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Sosyal medyanın olumlu etkileri🤌🤌🤌.</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>3.670</small></div></a><a class="sh" href="https://www.youtube.com/shorts/XyCVc57myRs" target="_blank" rel="noopener"><img src="img/yt/XyCVc57myRs.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Neden evlenmek isteyen gençlere hayatını yaşa diyoruz?</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>2.364</small></div></a><a class="sh" href="https://www.youtube.com/shorts/VSXctOjvebA" target="_blank" rel="noopener"><img src="img/yt/VSXctOjvebA.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Kadınlar ne söyler erkekler ne anlar 🥲🙃😅</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>8.359</small></div></a></div>
  </div>
 </section>
 
-<section class="band ig" id="instagram">
+<section class="band igl" id="instagram">
  <div class="wrap">
   <h2>Instagram <i>Reels</i></h2>
-  <div class="ctl">
-   <p class="lead">Sohbetimize sen de katıl. Yeni Reels'ler için bizi Instagram'da takip et.</p>
-   <div class="arr"><button type="button" data-r="igr" data-d="-1" aria-label="Önceki">‹</button><button type="button" data-r="igr" data-d="1" aria-label="Sonraki">›</button></div>
+  <p class="lead">Kısa, samimi kesitler ve hayatımızdan anlar. Yeni Reels'ler için bizi takip et.</p>
+  <div class="igprof">
+   <span class="av"><img src="img/biz.jpg" alt=""></span>
+   <div class="who"><b>@enesveesra_</b><span>Enes &amp; Esra · Aile, evlilik, günlük yaşam</span></div>
+   <a class="btn g" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Takip et</a>
   </div>
-  <div class="rail" id="igr"><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r0.jpg" alt="" loading="lazy"><span class="pl"></span><b>Bu akşam TRT Türk ekranlarındayız</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r1.jpg" alt="" loading="lazy"><span class="pl"></span><b>Ev bir günde dolmak zorunda mı?</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r2.jpg" alt="" loading="lazy"><span class="pl"></span><b>Biraz da yapay zekâyı konuşalım</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r3.jpg" alt="" loading="lazy"><span class="pl"></span><b>Günü küs bitirmeyin</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r4.jpg" alt="" loading="lazy"><span class="pl"></span><b>Birlikte sohbet</b><small>Reels</small></a><a class="sh" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener"><img src="img/ig/r5.jpg" alt="" loading="lazy"><span class="pl"></span><b>Esra anlatıyor</b><small>Reels</small></a></div>
-  <div class="btns" style="margin-top:22px"><a class="btn" href="https://www.instagram.com/enesveesra_/" target="_blank" rel="noopener">@enesveesra_ hesabına git</a></div>
+  <div class="iggrid" id="igr"><a class="sh" href="https://www.instagram.com/reel/Dg-nu6FR_5M/" target="_blank" rel="noopener"><img src="img/ig2/kendimi.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Ben kendimi sende buldum</b><small>Reels</small></div></a><a class="sh" href="https://www.instagram.com/reel/Dg0WQxARxOI/" target="_blank" rel="noopener"><img src="img/ig2/bayrak.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Kırmızı bayrak mı, yeşil bayrak mı?</b><small>Reels</small></div></a><a class="sh" href="https://www.instagram.com/reel/DgvYeRvxv_H/" target="_blank" rel="noopener"><img src="img/ig2/ev.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Ev bir günde dolmak zorunda mı?</b><small>Reels</small></div></a><a class="sh" href="https://www.instagram.com/reel/DgscfYzA7lB/" target="_blank" rel="noopener"><img src="img/ig2/yapayzeka.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Tartışmada hakemimiz: Yapay zekâ!</b><small>Reels</small></div></a><a class="sh" href="https://www.instagram.com/reel/DgnODnogTzI/" target="_blank" rel="noopener"><img src="img/ig2/kus.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Evlilikte bir tavsiye: Küs yatmayın!</b><small>Reels</small></div></a><a class="sh" href="https://www.instagram.com/reel/DgiJNs0gjhC/" target="_blank" rel="noopener"><img src="img/ig2/mezuniyet.jpg" alt="" loading="lazy"><span class="pl"></span><div class="cap"><b>Birlikte mezun olduk</b><small>Reels</small></div></a></div>
+ </div>
+</section>
+
+<section class="band quiz" id="test">
+ <div class="wrap">
+  <h2 style="text-align:center">Evliliğe <i>hazır mısın</i></h2>
+  <p class="lead" style="text-align:center;margin:0 auto 30px">8 kısa soru, 1 dakika. Kendini tanı, sonucu eşinle ya da arkadaşınla paylaş.</p>
+  <div class="qbox" id="qbox">
+   <div class="qstart"><p>Doğru ya da yanlış cevap yok. İçinden geleni seç, sonunda sana özel bir not çıkacak.</p><button class="btn g" type="button" id="qgo">Teste başla</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band light" id="liste">
+ <div class="wrap">
+  <h2>Sade <i>başlangıç</i> listesi</h2>
+  <p class="lead">Ev bir günde dolmaz. İlk gün gerçekten gerekenler bir elin parmaklarını geçmiyor, gerisi zamanla, birlikte gelir. Elinde olanları işaretle.</p>
+  <div class="lprog"><div class="bar"><i id="lbar"></i></div><span><b id="lnum">0</b> / 8 hazır</span></div>
+  <p class="lmsg" id="lmsg"></p>
+  <div class="list2">
+   <div class="lcol"><h3>İlk gün yeter</h3><small>Bunlar varsa evlenmeye hazırsınız</small><label class="chk"><input type="checkbox" data-id="a0"><span>Yatak ve nevresim</span></label><label class="chk"><input type="checkbox" data-id="a1"><span>Buzdolabı</span></label><label class="chk"><input type="checkbox" data-id="a2"><span>Ocak ya da fırın</span></label><label class="chk"><input type="checkbox" data-id="a3"><span>Çaydanlık ve birkaç bardak</span></label><label class="chk"><input type="checkbox" data-id="a4"><span>Birkaç tencere, tabak, çatal kaşık</span></label><label class="chk"><input type="checkbox" data-id="a5"><span>Çamaşır makinesi</span></label><label class="chk"><input type="checkbox" data-id="a6"><span>Bir masa, iki sandalye</span></label><label class="chk"><input type="checkbox" data-id="a7"><span>Perde</span></label></div>
+   <div class="lcol later"><h3>Zamanla gelir</h3><small>Acelesi yok, birlikte tamamlarsınız</small><label class="chk"><input type="checkbox" data-id="b0"><span>Koltuk takımı</span></label><label class="chk"><input type="checkbox" data-id="b1"><span>Yemek odası takımı</span></label><label class="chk"><input type="checkbox" data-id="b2"><span>Vitrin, büfe</span></label><label class="chk"><input type="checkbox" data-id="b3"><span>Bulaşık makinesi</span></label><label class="chk"><input type="checkbox" data-id="b4"><span>Robot süpürge</span></label><label class="chk"><input type="checkbox" data-id="b5"><span>Takım takım çeyiz</span></label><label class="chk"><input type="checkbox" data-id="b6"><span>Dekorasyon ve avize</span></label><label class="chk"><input type="checkbox" data-id="b7"><span>Misafir yatak odası</span></label></div>
+  </div>
+  <div class="btns" style="margin-top:24px"><a class="btn y" href="https://www.youtube.com/shorts/SrMHzStfX_4" target="_blank" rel="noopener">▶ Ev bir günde dolmak zorunda mı?</a></div>
  </div>
 </section>
 
@@ -177,23 +396,76 @@ footer img{height:22px;width:auto}
  </div>
 </section>
 
-<section class="band" id="biz">
+<section class="band light" id="sss">
+ <div class="wrap faq">
+  <h2>Sık sorulan <i>sorular</i></h2>
+  <p class="lead">En çok sorduğunuz soruları ve kısa cevaplarımızı topladık. Detayı videolarda.</p>
+   <details><summary>Okurken evlenmek derslerinizi etkiledi mi?</summary><div class="a"><p>Hayır, aksine birbirimize destek olduk ve birlikte mezun olduk. Evlilik doğru kişiyle olunca insanı motive ediyor.</p><a href="https://www.youtube.com/shorts/IJrwTHJC0I4" target="_blank" rel="noopener">▶ Evlilik akademik başarıya engel mi?</a></div></details>
+   <details><summary>Öğrenciyken evlenmeye nasıl karar verdiniz?</summary><div class="a"><p>Bunu bütün detaylarıyla bir videoda anlattık: nasıl tanıştık, aileler ne dedi, neden beklemedik.</p><a href="https://www.youtube.com/watch?v=tjC7smHb0Nk" target="_blank" rel="noopener">▶ Öğrenciyken evlenmeye nasıl karar verdik?</a></div></details>
+   <details><summary>Okurken evlenenler nasıl geçinir?</summary><div class="a"><p>Sade başlayınca ihtiyaçlar sanıldığı kadar çok değil. Merak edilen bütün soruları bir videoda topladık.</p><a href="https://www.youtube.com/watch?v=lOzMva0nFqU" target="_blank" rel="noopener">▶ Okurken evlenmek hakkında merak ettikleriniz</a></div></details>
+   <details><summary>Ev bir günde dolmak zorunda mı?</summary><div class="a"><p>Hayır. Temel ihtiyaçlar yeter, gerisini birlikte, zamanla tamamlamak çok daha güzel. Yukarıdaki sade başlangıç listesine göz at.</p><a href="https://www.youtube.com/shorts/SrMHzStfX_4" target="_blank" rel="noopener">▶ Ev bir günde dolmak zorunda mı?</a></div></details>
+   <details><summary>Nişanlılık süreci neden bu kadar zorlaşıyor?</summary><div class="a"><p>Beklentiler, aileler ve masraflar süreci uzatıp yoruyor. Neye dikkat edilmesi gerektiğini konuştuk.</p><a href="https://www.youtube.com/watch?v=n_VOIIKGJGY" target="_blank" rel="noopener">▶ Nişanlılık süreci neden zorlaşıyor?</a></div></details>
+   <details><summary>Eşinle tartışınca ilk kime anlatmalısın?</summary><div class="a"><p>Önce eşine. Tartışmalar mahrem kalmalı, gerekirse güvenilir bir büyüğe danışılmalı.</p><a href="https://www.youtube.com/shorts/V8NWuYzdNAw" target="_blank" rel="noopener">▶ Eşinle tartışınca ilk kime anlatırsın?</a></div></details>
+   <details><summary>Eşimin telefon şifresini bilmeli miyim?</summary><div class="a"><p>Güvenle ilgili bu soruyu kısa bir videoda konuştuk.</p><a href="https://www.youtube.com/shorts/HZGHGyVkl38" target="_blank" rel="noopener">▶ Eşimin telefon şifresini bilmeli miyim?</a></div></details>
+   <details><summary>Evlilik gerçekten çok mu zor?</summary><div class="a"><p>Emek ister ama korkutulduğu kadar değil. Sevgi, saygı ve konuşmak çoğu şeyi çözer.</p><a href="https://www.youtube.com/shorts/2Q1TniUakvA" target="_blank" rel="noopener">▶ Evlilik abartıldığı kadar zor mu?</a></div></details>
+ </div>
+ <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Okurken evlenmek derslerinizi etkiledi mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, aksine birbirimize destek olduk ve birlikte mezun olduk. Evlilik doğru kişiyle olunca insanı motive ediyor."}}, {"@type": "Question", "name": "Öğrenciyken evlenmeye nasıl karar verdiniz?", "acceptedAnswer": {"@type": "Answer", "text": "Bunu bütün detaylarıyla bir videoda anlattık: nasıl tanıştık, aileler ne dedi, neden beklemedik."}}, {"@type": "Question", "name": "Okurken evlenenler nasıl geçinir?", "acceptedAnswer": {"@type": "Answer", "text": "Sade başlayınca ihtiyaçlar sanıldığı kadar çok değil. Merak edilen bütün soruları bir videoda topladık."}}, {"@type": "Question", "name": "Ev bir günde dolmak zorunda mı?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Temel ihtiyaçlar yeter, gerisini birlikte, zamanla tamamlamak çok daha güzel. Yukarıdaki sade başlangıç listesine göz at."}}, {"@type": "Question", "name": "Nişanlılık süreci neden bu kadar zorlaşıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Beklentiler, aileler ve masraflar süreci uzatıp yoruyor. Neye dikkat edilmesi gerektiğini konuştuk."}}, {"@type": "Question", "name": "Eşinle tartışınca ilk kime anlatmalısın?", "acceptedAnswer": {"@type": "Answer", "text": "Önce eşine. Tartışmalar mahrem kalmalı, gerekirse güvenilir bir büyüğe danışılmalı."}}, {"@type": "Question", "name": "Eşimin telefon şifresini bilmeli miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Güvenle ilgili bu soruyu kısa bir videoda konuştuk."}}, {"@type": "Question", "name": "Evlilik gerçekten çok mu zor?", "acceptedAnswer": {"@type": "Answer", "text": "Emek ister ama korkutulduğu kadar değil. Sevgi, saygı ve konuşmak çoğu şeyi çözer."}}]}</script>
+</section>
+
+<section class="band bizd" id="biz">
  <div class="wrap">
   <h2>Biz <i>kimiz</i></h2>
   <div class="duo">
    <div><h3>Enes Kepir</h3><p>Kameraman ve içerik üreticisi. Videolarımızın çekimi ve kurgusu ondan. <a href="https://www.instagram.com/dr.kameraman/" target="_blank" rel="noopener">@dr.kameraman</a></p></div>
    <div><h3>Esra Kepir</h3><p>Sınıf öğretmeni. Sınıftan eve, hayatın her halinden anlatacakları var.</p></div>
   </div>
+  <div class="days" id="days" data-date="2023-05-10"><b id="dnum">0</b><span><strong>günlük evliliğimiz</strong>ve her gün yeniden, birlikte</span></div>
   <div class="tags"><span>#okurkenevlenmek</span><span>#evlilik</span><span>#aile</span><span>#sevgi</span><span>#trttürk</span></div>
  </div>
 </section>
 
-<footer><div class="wrap"><img src="img/logo.png" alt="enes & esra"><span>Son güncelleme 17.12.2026 11:46</span></div></footer>
+<section class="band ask light" id="soru">
+ <div class="wrap">
+  <div class="box">
+   <h2>Aklında bir <i>ama</i> mı var</h2>
+   <p class="typed" id="typed"></p>
+   <p class="lead">Evlilikle ilgili içinde kalan soruyu bize yaz. En çok sorulanları videolarımızda cevaplıyoruz.</p>
+   <div class="btns"><a class="btn g" href="https://ig.me/m/enesveesra_" target="_blank" rel="noopener">Instagram'dan yaz</a><a class="btn y" href="https://www.youtube.com/channel/UCjkFPfE-cy4BMkpR-ixLvlA?sub_confirmation=1" target="_blank" rel="noopener">YouTube'a abone ol</a></div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><img src="img/logo.png" alt="enes & esra"><span>Son güncelleme 17.12.2026 15:16</span></div></footer>
 
 <script>
 {
 for(const b of document.querySelectorAll('.arr button'))b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'})});
 for(const r of document.querySelectorAll('.rail')){r.tabIndex=0;r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8,behavior:'smooth'})}})}
+for(const f of document.querySelectorAll('.flip'))f.addEventListener('click',e=>{if(!e.target.closest('a'))f.classList.toggle('on')});
+{const fs=[...document.querySelectorAll('#hs figure')],ds=[...document.querySelectorAll('#hd button')];let i=0,t;
+ const go=n=>{i=(n+fs.length)%fs.length;fs.forEach((f,k)=>f.classList.toggle('on',k===i));ds.forEach((d,k)=>d.classList.toggle('on',k===i));clearTimeout(t);t=setTimeout(()=>go(i+1),7000)};
+ ds.forEach((d,k)=>d.addEventListener('click',()=>go(k)));go(0)}
+{const lines=['Evlenmek istiyorum ama param yok…','Ailem "önce okul bitsin" diyor…','Ya anlaşamazsak?','Nişanlılık neden bu kadar zor?','Ev nasıl dolacak?'];
+ const ty=document.getElementById('typed');let li=0,ci=0,del=false;
+ (function tick(){const s=lines[li];ty.textContent=s.slice(0,ci);if(!del&&ci<s.length){ci++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1700)}else if(ci>0){ci--;setTimeout(tick,25)}else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}})()}
+{const Q=[{"q": "Bir konuda anlaşamadığınızda ne yaparsın?", "o": ["Oturup konuşurum, ortak yol ararım", "Biraz sakinleşip sonra konuşurum", "Susarım, kendiliğinden geçer"]}, {"q": "Evlenmek için ev nasıl olmalı?", "o": ["Temel ihtiyaçlar yeter, gerisi yolda", "Önemli eşyalar tamam olsun yeter", "Her şey eksiksiz olmalı"]}, {"q": "Düğün için borç almak?", "o": ["Asla, imkânımız neyse o", "Çok az olur, hemen kapatırız", "Bir kere evleniyoruz, olabilir"]}, {"q": "Eşinle bir sorun yaşadın. İlk kime anlatırsın?", "o": ["Önce eşimle konuşurum", "Gerekirse güvendiğim bir büyüğe danışırım", "Hemen anneme ya da arkadaşlarıma"]}, {"q": "Ev işleri kimin işi?", "o": ["İkimizin, birlikte paylaşırız", "Kim müsaitse o yapar", "Bu belli zaten"]}, {"q": "\"El âlem ne der\" senin için ne kadar önemli?", "o": ["Pek önemli değil, bizim hayatımız", "Biraz önemserim ama karar bizim", "Çok önemli, herkes ne der"]}, {"q": "Evlilikten beklentin ne?", "o": ["Birlikte büyümek, huzur ve sevgi", "Mutlu bir yuva, güzel günler", "Film gibi her gün romantizm"]}, {"q": "Bir hatanda eşinden özür dilemek?", "o": ["Hiç zor değil, hemen dilerim", "Biraz zorlanırım ama dilerim", "Pek bana göre değil"]}];
+ const box=document.getElementById('qbox');let k=0,sc=0;
+ const R=[{min:19,e:'💍',t:'Sen hazırsın',d:'Konuşmayı, paylaşmayı ve sade başlamayı biliyorsun. Gerisi yolda tamamlanır. Bismillah!',v:['https://www.youtube.com/watch?v=lOzMva0nFqU','Okurken evlenmek hakkında']},
+  {min:12,e:'🌱',t:'Yolun yarısındasın',d:'Temel çok sağlam. Birkaç beklentiyi gözden geçirirsen evlilik sandığından çok daha kolay gelecek.',v:['https://www.youtube.com/watch?v=n_VOIIKGJGY','Nişanlılık süreci neden zorlaşıyor?']},
+  {min:0,e:'☕',t:'Biraz sohbet edelim',d:'Kafandaki evlilik biraz fazla zor ve kusursuz. Videolarımızı izle, göreceksin ki hiç de korkutulduğu gibi değil.',v:['https://www.youtube.com/shorts/2Q1TniUakvA','Evlilik abartıldığı kadar zor mu?']}];
+ const ask=()=>{const q=Q[k];box.innerHTML=`<div class="qbar"><i style="width:${k/Q.length*100}%"></i></div><div class="qn">SORU ${k+1} / ${Q.length}</div><div class="qq">${q.q}</div><div class="qo">${q.o.map((o,j)=>`<button type="button" data-s="${3-j}">${o}</button>`).join('')}</div>`;
+  box.querySelectorAll('.qo button').forEach(b=>b.addEventListener('click',()=>{sc+=+b.dataset.s;k++;k<Q.length?ask():done()}));box.querySelector('.qo button').focus({preventScroll:true})};
+ const done=()=>{const r=R.find(x=>sc>=x.min);box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qres"><div class="emo">${r.e}</div><h3>${r.t}</h3><p>${r.d}</p><div class="btns"><a class="btn y" href="${r.v[0]}" target="_blank" rel="noopener">▶ ${r.v[1]}</a><button class="btn g" type="button" id="qsh">Sonucu paylaş</button><button class="btn w" type="button" id="qre">Tekrar çöz</button></div></div>`;
+  document.getElementById('qre').onclick=()=>{k=0;sc=0;ask()};
+  document.getElementById('qsh').onclick=async e=>{const txt=`"Evliliğe hazır mısın?" testinde sonucum: ${r.t} ${r.e} Sen de çöz:`,url=location.origin+location.pathname+'#test';
+   if(navigator.share){try{await navigator.share({title:'Evliliğe hazır mısın?',text:txt,url})}catch(_){}}else{await navigator.clipboard.writeText(txt+' '+url);e.target.textContent='Bağlantı kopyalandı ✓'}}};
+ document.getElementById('qgo').onclick=()=>{k=0;sc=0;ask()}}
+{const cs=[...document.querySelectorAll('#liste input')],ilk=cs.filter(c=>c.dataset.id[0]==='a');let st={};try{st=JSON.parse(localStorage.getItem('sadeListe')||'{}')}catch(_){}
+ const up=()=>{const n=ilk.filter(c=>c.checked).length;document.getElementById('lnum').textContent=n;document.getElementById('lbar').style.width=n/ilk.length*100+'%';
+  document.getElementById('lmsg').textContent=n===ilk.length?'Tebrikler! İlk gün için her şey hazır. Gerisi zamanla, birlikte 💍':n>=ilk.length/2?'Yarıdan fazlası tamam, sandığından çok daha yakınsın.':'';
+  const o={};cs.forEach(c=>{if(c.checked)o[c.dataset.id]=1});try{localStorage.setItem('sadeListe',JSON.stringify(o))}catch(_){}};
+ cs.forEach(c=>{c.checked=!!st[c.dataset.id];c.addEventListener('change',up)});up()}
+{const d=document.getElementById('days');const t=Date.parse(d.dataset.date);if(isNaN(t)){d.style.display='none'}else{const n=Math.floor((Date.now()-t)/864e5)+1;document.getElementById('dnum').textContent=n.toLocaleString('tr-TR')}}
 }
 </script>
 </body>

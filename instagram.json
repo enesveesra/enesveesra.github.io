@@ -1,26 +1,8 @@
 [
- {
-  "img": "img/ig/r0.jpg",
-  "title": "Bu akşam TRT Türk ekranlarındayız"
- },
- {
-  "img": "img/ig/r1.jpg",
-  "title": "Ev bir günde dolmak zorunda mı?"
- },
- {
-  "img": "img/ig/r2.jpg",
-  "title": "Biraz da yapay zekâyı konuşalım"
- },
- {
-  "img": "img/ig/r3.jpg",
-  "title": "Günü küs bitirmeyin"
- },
- {
-  "img": "img/ig/r4.jpg",
-  "title": "Birlikte sohbet"
- },
- {
-  "img": "img/ig/r5.jpg",
-  "title": "Esra anlatıyor"
- }
+ {"img": "img/ig2/kendimi.jpg", "title": "Ben kendimi sende buldum", "link": "https://www.instagram.com/reel/Dg-nu6FR_5M/"},
+ {"img": "img/ig2/bayrak.jpg", "title": "Kırmızı bayrak mı, yeşil bayrak mı?", "link": "https://www.instagram.com/reel/Dg0WQxARxOI/"},
+ {"img": "img/ig2/ev.jpg", "title": "Ev bir günde dolmak zorunda mı?", "link": "https://www.instagram.com/reel/DgvYeRvxv_H/"},
+ {"img": "img/ig2/yapayzeka.jpg", "title": "Tartışmada hakemimiz: Yapay zekâ!", "link": "https://www.instagram.com/reel/DgscfYzA7lB/"},
+ {"img": "img/ig2/kus.jpg", "title": "Evlilikte bir tavsiye: Küs yatmayın!", "link": "https://www.instagram.com/reel/DgnODnogTzI/"},
+ {"img": "img/ig2/mezuniyet.jpg", "title": "Birlikte mezun olduk", "link": "https://www.instagram.com/reel/DgiJNs0gjhC/"}
 ]
