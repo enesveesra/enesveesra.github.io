@@ -25,6 +25,7 @@ def feed(prefix, vertical):
         title = re.sub(r'\s*#\S+', '', e.find('a:title', ns).text).strip()
         views = int(e.find('m:group/m:community/m:statistics', ns).get('views'))
         link = e.find('a:link', ns).get('href')
+        pub = e.find('a:published', ns).text
         out = os.path.join(HERE, 'img/yt', vid + '.jpg')
         if not os.path.exists(out):
             raw = None
@@ -36,7 +37,7 @@ def feed(prefix, vertical):
             open(out, 'wb').write(raw)
             im = Image.open(out).convert('RGB')
             im.thumbnail((540, 960) if vertical else (640, 360)); im.save(out, quality=82)
-        out_list.append(dict(id=vid, title=title, views=views, link=link))
+        out_list.append(dict(id=vid, title=title, views=views, link=link, pub=pub, short=vertical))
     return out_list
 
 long = feed('UULF', False)
@@ -66,7 +67,13 @@ lcard = lambda v: (f'<a class="lv" href="{esc(v["link"])}" target="_blank" rel="
                    f'<b>{esc(nice(v["title"]))}</b><small>{EYE}{fmt(v["views"])} izlenme</small></a>')
 featured = (f'<a class="feat" href="{esc(feat["link"])}" target="_blank" rel="noopener"><img src="img/yt/{esc(feat["id"])}.jpg" alt="">'
             f'<div class="ov"><span class="badge">★ En çok izlenen</span><b>{esc(nice(feat["title"]))}</b><small>{EYE}{fmt(feat["views"])} izlenme</small></div><span class="bigpl"></span></a>')
-page = page.replace('{{FEATURED}}', featured).replace('{{LONG}}', ''.join(lcard(v) for v in rest))
+newest = max(allv, key=lambda v: v['pub'])
+from datetime import date
+gun = (datetime.now(timezone(timedelta(hours=3))).date() - date.fromisoformat(newest['pub'][:10])).days
+ne = 'bugün' if gun <= 0 else 'dün' if gun == 1 else f'{gun} gün önce'
+newv = (f'<a class="newv" href="{esc(newest["link"])}" target="_blank" rel="noopener"><span class="t{" v" if newest["short"] else ""}"><img src="img/yt/{esc(newest["id"])}.jpg" alt="" loading="lazy"></span>'
+        f'<span><span class="badge"><i></i>Yeni {"Shorts" if newest["short"] else "video"}</span><b>{esc(nice(newest["title"]))}</b><small>{ne} yüklendi · {fmt(newest["views"])} izlenme</small></span><span class="go">Şimdi izle ▶</span></a>')
+page = page.replace('{{NEWV}}', newv).replace('{{FEATURED}}', featured).replace('{{LONG}}', ''.join(lcard(v) for v in rest))
 page = (page.replace('{{YT}}', ''.join(card(v['link'], f'img/yt/{v["id"]}.jpg', v['title'], fmt(v['views'])) for v in yt))
             .replace('{{IG}}', ''.join(card(r.get('link', 'https://www.instagram.com/enesveesra_/'), r['img'], r['title'], 'Reels', False) for r in ig))
             .replace('{{YT_N}}', str(len(allv))).replace('{{YT_VIEWS}}', fmt(sum(v['views'] for v in allv)))
