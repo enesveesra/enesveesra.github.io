@@ -211,11 +211,18 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear
 .qo{display:grid;gap:10px}
 .qo button{text-align:left;font:500 17px Quicksand,sans-serif;color:#fff;background:#ffffff12;border:1px solid #ffffff26;border-radius:16px;padding:16px 18px;cursor:pointer;transition:all .2s}
 .qo button:hover,.qo button:focus-visible{background:#ffffff22;border-color:var(--neon);outline:none;transform:translateX(4px)}
-.qres{text-align:center}
-.qres .emo{font-size:56px;line-height:1}
-.qres h3{font:700 clamp(30px,4vw,44px)/1.05 Mayeka,Quicksand,sans-serif;margin:14px 0 10px}
-.qres p{color:#f1e2ff;max-width:52ch;margin:0 auto 24px}
-.qres .btns{justify-content:center}
+.qbox:has(.qres){max-width:1000px}
+.qres{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:center;text-align:left}
+.qcard img,.qph{width:100%;aspect-ratio:9/16;border-radius:22px;display:block;box-shadow:0 30px 70px -30px #000c,0 0 0 2px #ff5fe355}
+.qph{display:grid;place-items:center;background:#ffffff10;color:var(--soft);font-size:15px}
+.qres .emo{font-size:48px;line-height:1}
+.qres .pct{display:inline-block;margin-top:12px;background:#ffffff1c;border-radius:99px;padding:6px 14px;font-weight:700;color:#ffb8f2}
+.qres h3{font:700 clamp(32px,4vw,48px)/1.05 Mayeka,Quicksand,sans-serif;margin:12px 0 10px}
+.qres p{color:#f1e2ff;margin:0 0 18px}
+.qres .tip{background:#ffffff12;border-left:4px solid var(--neon);border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:15.5px;color:#f1e2ff}
+.qres .tip b{display:block;color:#fff;margin-bottom:4px}
+.qres .btns{justify-content:flex-start}
+@media(max-width:700px){.qres{grid-template-columns:1fr;text-align:center}.qcard{max-width:240px;margin:0 auto}.qres .btns{justify-content:center}.qres .tip{text-align:left}}
 .btn.w{background:#ffffff1c;color:#fff;box-shadow:0 0 0 1px #ffffff44 inset}
 .qstart{text-align:center}
 .qstart p{color:#f1e2ff;margin:0 auto 24px;max-width:46ch}
@@ -468,7 +475,7 @@ footer img{height:22px;width:auto}
 <section class="band quiz" id="test">
  <div class="wrap">
   <h2 style="text-align:center">Evliliğe <i>hazır mısın</i></h2>
-  <p class="lead" style="text-align:center;margin:0 auto 30px">8 kısa soru, 1 dakika. Kendini tanı, sonucu eşinle ya da arkadaşınla paylaş.</p>
+  <p class="lead" style="text-align:center;margin:0 auto 30px">15 soru, 3 dakika. Her seferinde farklı sorular gelir. Sonunda sana özel bir kart çıkar, hikâyende paylaş.</p>
   <div class="qbox" id="qbox">
    <div class="qstart"><p>Doğru ya da yanlış cevap yok. İçinden geleni seç, sonunda sana özel bir not çıkacak.</p><button class="btn g" type="button" id="qgo">Teste başla</button></div>
   </div>
@@ -548,18 +555,108 @@ for(const f of document.querySelectorAll('.flip'))f.addEventListener('click',e=>
 {const lines=['Evlenmek istiyorum ama param yok…','Ailem "önce okul bitsin" diyor…','Ya anlaşamazsak?','Nişanlılık neden bu kadar zor?','Ev nasıl dolacak?'];
  const ty=document.getElementById('typed');let li=0,ci=0,del=false;
  (function tick(){const s=lines[li];ty.textContent=s.slice(0,ci);if(!del&&ci<s.length){ci++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1700)}else if(ci>0){ci--;setTimeout(tick,25)}else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}})()}
-{const Q=[{"q": "Bir konuda anlaşamadığınızda ne yaparsın?", "o": ["Oturup konuşurum, ortak yol ararım", "Biraz sakinleşip sonra konuşurum", "Susarım, kendiliğinden geçer"]}, {"q": "Evlenmek için ev nasıl olmalı?", "o": ["Temel ihtiyaçlar yeter, gerisi yolda", "Önemli eşyalar tamam olsun yeter", "Her şey eksiksiz olmalı"]}, {"q": "Düğün için borç almak?", "o": ["Asla, imkânımız neyse o", "Çok az olur, hemen kapatırız", "Bir kere evleniyoruz, olabilir"]}, {"q": "Eşinle bir sorun yaşadın. İlk kime anlatırsın?", "o": ["Önce eşimle konuşurum", "Gerekirse güvendiğim bir büyüğe danışırım", "Hemen anneme ya da arkadaşlarıma"]}, {"q": "Ev işleri kimin işi?", "o": ["İkimizin, birlikte paylaşırız", "Kim müsaitse o yapar", "Bu belli zaten"]}, {"q": "\"El âlem ne der\" senin için ne kadar önemli?", "o": ["Pek önemli değil, bizim hayatımız", "Biraz önemserim ama karar bizim", "Çok önemli, herkes ne der"]}, {"q": "Evlilikten beklentin ne?", "o": ["Birlikte büyümek, huzur ve sevgi", "Mutlu bir yuva, güzel günler", "Film gibi her gün romantizm"]}, {"q": "Bir hatanda eşinden özür dilemek?", "o": ["Hiç zor değil, hemen dilerim", "Biraz zorlanırım ama dilerim", "Pek bana göre değil"]}];
- const box=document.getElementById('qbox');let k=0,sc=0;
- const R=[{min:19,e:'💍',t:'Sen hazırsın',d:'Konuşmayı, paylaşmayı ve sade başlamayı biliyorsun. Gerisi yolda tamamlanır. Bismillah!',v:['https://www.youtube.com/watch?v=lOzMva0nFqU','Okurken evlenmek hakkında']},
-  {min:12,e:'🌱',t:'Yolun yarısındasın',d:'Temel çok sağlam. Birkaç beklentiyi gözden geçirirsen evlilik sandığından çok daha kolay gelecek.',v:['https://www.youtube.com/watch?v=n_VOIIKGJGY','Nişanlılık süreci neden zorlaşıyor?']},
-  {min:0,e:'☕',t:'Biraz sohbet edelim',d:'Kafandaki evlilik biraz fazla zor ve kusursuz. Videolarımızı izle, göreceksin ki hiç de korkutulduğu gibi değil.',v:['https://www.youtube.com/shorts/2Q1TniUakvA','Evlilik abartıldığı kadar zor mu?']}];
- const ask=()=>{const q=Q[k];box.innerHTML=`<div class="qbar"><i style="width:${k/Q.length*100}%"></i></div><div class="qn">SORU ${k+1} / ${Q.length}</div><div class="qq">${q.q}</div><div class="qo">${q.o.map((o,j)=>`<button type="button" data-s="${3-j}">${o}</button>`).join('')}</div>`;
-  box.querySelectorAll('.qo button').forEach(b=>b.addEventListener('click',()=>{sc+=+b.dataset.s;k++;k<Q.length?ask():done()}));box.querySelector('.qo button').focus({preventScroll:true})};
- const done=()=>{const r=R.find(x=>sc>=x.min);box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qres"><div class="emo">${r.e}</div><h3>${r.t}</h3><p>${r.d}</p><div class="btns"><a class="btn y" href="${r.v[0]}" target="_blank" rel="noopener">▶ ${r.v[1]}</a><button class="btn g" type="button" id="qsh">Sonucu paylaş</button><button class="btn w" type="button" id="qre">Tekrar çöz</button></div></div>`;
-  document.getElementById('qre').onclick=()=>{k=0;sc=0;ask()};
-  document.getElementById('qsh').onclick=async e=>{const txt=`"Evliliğe hazır mısın?" testinde sonucum: ${r.t} ${r.e} Sen de çöz:`,url=location.origin+location.pathname+'#test';
-   if(navigator.share){try{await navigator.share({title:'Evliliğe hazır mısın?',text:txt,url})}catch(_){}}else{await navigator.clipboard.writeText(txt+' '+url);e.target.textContent='Bağlantı kopyalandı ✓'}}};
- document.getElementById('qgo').onclick=()=>{k=0;sc=0;ask()}}
+{// Evliliğe hazır mısın? — 25 soruluk havuzdan her seferinde 15 soru, karışık şıklar, paylaşılabilir sonuç kartı
+ const POOL=[
+  ['iletisim','Bir konuda anlaşamadığınızda ne yaparsın?',[['Oturup konuşur, ortak yol ararım',3],['Biraz sakinleşir, sonra konuşurum',2],['Susarım, kendiliğinden geçer',1]]],
+  ['para','Evlenmek için ev nasıl olmalı?',[['Temel ihtiyaçlar yeter, gerisi yolda',3],['Önemli eşyalar tamam olsun yeter',2],['Her şey eksiksiz olmalı',1]]],
+  ['para','Düğün için borç almak?',[['Asla, imkânımız neyse o',3],['Çok az olur, hemen kapatırız',2],['Bir kere evleniyoruz, olabilir',1]]],
+  ['iletisim','Eşinle bir sorun yaşadın. İlk kime anlatırsın?',[['Önce eşimle konuşurum',3],['Gerekirse güvendiğim bir büyüğe danışırım',2],['Hemen anneme ya da arkadaşlarıma',1]]],
+  ['ev','Ev işleri kimin işi?',[['İkimizin, birlikte paylaşırız',3],['Kim müsaitse o yapar',2],['Bu belli zaten',1]]],
+  ['beklenti','"El âlem ne der?" senin için ne kadar önemli?',[['Pek önemli değil, bizim hayatımız',3],['Biraz önemserim ama karar bizim',2],['Çok önemli, herkes ne der',1]]],
+  ['beklenti','Evlilikten beklentin ne?',[['Birlikte büyümek, huzur ve sevgi',3],['Mutlu bir yuva, güzel günler',2],['Film gibi, her gün romantizm',1]]],
+  ['sabir','Bir hatanda eşinden özür dilemek?',[['Hiç zor değil, hemen dilerim',3],['Biraz zorlanırım ama dilerim',2],['Pek bana göre değil',1]]],
+  ['para','Ay sonu geldi, para azaldı. Ne yaparsınız?',[['Oturup birlikte plan yapar, kısarız',3],['Biri bir şekilde idare eder',2],['Kredi kartı var nasılsa',1]]],
+  ['aile','Eşinin ailesiyle ilişkin nasıl olur?',[['Kendi ailem gibi severim, sınırı da korurum',3],['Saygı duyarım ama mesafeli dururum',2],['Pek karışmasınlar yeter',1]]],
+  ['iletisim','Yorgun geldin, eşin günüyle ilgili konuşmak istiyor.',[['Dinlerim, sonra dinlenirim',3],['"Biraz dinleneyim, sonra konuşalım" derim',2],['Telefona dalarım',1]]],
+  ['iletisim','Eşinin bir hatasını nasıl söylersin?',[['Yalnızken, nazikçe söylerim',3],['Uygun bir anda söylerim',2],['Nerede olursak olalım söylerim',1]]],
+  ['sabir','Evliliğin ilk yılı sence nasıl geçer?',[['Bir alışma dönemi, sabırla güzelleşir',3],['Biraz zorlanırız ama olur',2],['Hiç sorun olmaz, her şey kusursuz olur',1]]],
+  ['beklenti','Evlilik okul ya da kariyer için engel mi?',[['Hayır, birbirimize destek oluruz',3],['Biraz yavaşlatabilir ama değer',2],['Önce kariyer, sonra her şey',1]]],
+  ['iletisim','Akşam tartıştınız. Gece ne olur?',[['Küs yatmayız, barışırız',3],['Sabah sakin kafayla konuşuruz',2],['Kim haklıysa o özür diler',1]]],
+  ['para','Büyük bir alışveriş yapılacak. Kararı kim verir?',[['Birlikte konuşur, birlikte karar veririz',3],['Danışırım ama son kararı ben veririm',2],['Kendi paramla istediğimi alırım',1]]],
+  ['beklenti','Eşinle kaliteli zaman sence nasıl olur?',[['Telefonsuz, sadece ikimize ayrılan vakit',3],['Fırsat buldukça bir şeyler yaparız',2],['Zaten aynı evdeyiz, yeter',1]]],
+  ['beklenti','Sürpriz ve hediyeler hakkında ne düşünürsün?',[['Küçük ama sık sürprizler güzel',3],['Özel günlerde yeterli',2],['Gerek yok, ne istediğini söylesin',1]]],
+  ['maneviyat','Evlilikte maneviyat senin için?',[['Birlikte dua etmek yuvayı sağlamlaştırır',3],['Herkes kendi ibadetini yapar',2],['Pek düşünmedim',1]]],
+  ['aile','Aileler düğün konusunda farklı şeyler istiyor.',[['Ortak bir noktada buluşturmaya çalışırız',3],['Biraz da onların dediği olsun',2],['Kimin ailesi baskınsa o olur',1]]],
+  ['sabir','Eşin seni kırdı ama farkında değil.',[['Sakin bir anda hissettiğimi söylerim',3],['Bir süre bekler, sonra ima ederim',2],['İçime atarım',1]]],
+  ['ev','Eşin hasta, evde iş birikti.',[['Hiç düşünmeden işleri ben üstlenirim',3],['Acil olanları hallederim',2],['İyileşince o yapar',1]]],
+  ['beklenti','Eşinin seni değiştirmesine ne dersin?',[['İyi yönde değişmeye açığım',3],['Bazı konularda olabilir',2],['Ben buyum, kimse değiştiremez',1]]],
+  ['maneviyat','Evlenirken en çok neye bakarsın?',[['Dinine ve güzel ahlâkına',3],['Anlaşabilmemize ve uyumumuza',2],['Dış görünüşe ve maddi duruma',1]]],
+  ['sabir','Eşini kıskandığın bir an olursa?',[['Güvenirim, konuşarak hallederiz',3],['Biraz kıskanırım ama bu normal',2],['Her şeyini bilmek isterim',1]]]];
+ const TIPS={iletisim:'Sorunları konuşarak çözmek evliliğin yarısı. Küs yatmayın, kırgınlığı ertesi güne taşımayın.',
+  para:'Sade başlamak ve birlikte bütçe yapmak, dertlerin çoğunu daha başlamadan çözer.',
+  aile:'Ailelerle sevgi dolu ama sınırları belli bir ilişki, yuvaya huzur getirir.',
+  ev:'Ev işi ikinizin işi. Paylaşınca hem yük hafifler hem sevgi artar.',
+  beklenti:'Evlilik film değil, sıradan ve güzel. Beklentiyi gerçekçi tutmak mutluluğu artırır.',
+  sabir:'İlk yıllar bir alışma dönemi. Sabır ve özür dilemeyi bilmek her şeyi kolaylaştırır.',
+  maneviyat:'Birlikte dua etmek, birlikte ibadet etmek yuvayı sağlamlaştırır.'};
+ const R=[{min:90,e:'💍',t:'Bismillah hazırsın',d:'Konuşmayı, paylaşmayı ve sade başlamayı biliyorsun. Gerisi yolda, birlikte tamamlanır.',v:['https://www.youtube.com/watch?v=lOzMva0nFqU','Okurken evlenmek hakkında']},
+  {min:75,e:'🌷',t:'Neredeyse hazırsın',d:'Kalbin de aklın da yerinde. Birkaç küçük beklentiyi gözden geçirirsen tamamsın.',v:['https://www.youtube.com/watch?v=F_OJsHuUlks','Evlenince insan değişir mi?']},
+  {min:58,e:'🌱',t:'Yolun yarısındasın',d:'Temel sağlam, bazı konularda kafan biraz karışık. Videolarımız tam sana göre.',v:['https://www.youtube.com/watch?v=n_VOIIKGJGY','Nişanlılık süreci neden zorlaşıyor?']},
+  {min:42,e:'☕',t:'Biraz sohbet edelim',d:'Evliliği gözünde biraz büyütmüşsün. Bir çay koy, birlikte konuşalım. Korkutulduğu kadar değil.',v:['https://www.youtube.com/shorts/2Q1TniUakvA','Evlilik abartıldığı kadar zor mu?']},
+  {min:0,e:'🫖',t:'Önce bir çay koy',d:'Kafandaki evlilik ya fazla kusursuz ya fazla korkutucu. İkisi de değil, gel birlikte bakalım.',v:['https://www.youtube.com/shorts/XyCVc57myRs','Neden "hayatını yaşa" diyoruz?']}];
+ const N=15,box=document.getElementById('qbox');let Q=[],k=0,sc=0,cat={};
+ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const start=()=>{Q=mix(POOL).slice(0,N);k=0;sc=0;cat={};ask()};
+ const ask=()=>{const [c,q,o]=Q[k];box.innerHTML=`<div class="qbar"><i style="width:${k/N*100}%"></i></div><div class="qn">SORU ${k+1} / ${N}</div><div class="qq">${q}</div><div class="qo">${mix(o).map(([t,p])=>`<button type="button" data-s="${p}">${t}</button>`).join('')}</div>`;
+  box.querySelectorAll('.qo button').forEach(b=>b.addEventListener('click',()=>{const p=+b.dataset.s;sc+=p;cat[c]=(cat[c]||0)+(3-p);k++;k<N?ask():done()}));
+  box.querySelector('.qo button').focus({preventScroll:true})};
+ const wrap=(x,t,w)=>{const ws=t.split(' '),L=[];let l='';for(const s of ws){const n=l?l+' '+s:s;if(x.measureText(n).width>w&&l){L.push(l);l=s}else l=n}if(l)L.push(l);return L};
+ const card=async(r,pct,tip)=>{try{await Promise.all([document.fonts.load('700 90px Mayeka'),document.fonts.load('200 90px Mayeka'),document.fonts.load('700 40px Quicksand'),document.fonts.load('500 40px Quicksand'),document.fonts.load('600 40px Quicksand')])}catch(_){}
+  const logo=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='img/logo.png'});
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const RR=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const blob=(X,Y,R0,col)=>{const g=x.createRadialGradient(X,Y,0,X,Y,R0);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');x.fillStyle=g;x.fillRect(0,0,W,H)};
+  const grad=(x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#b5189f');g.addColorStop(1,'#560dad');return g};
+  // zemin: krem + yumuşak pembe/lila ışıklar
+  x.fillStyle='#fbf5ef';x.fillRect(0,0,W,H);
+  blob(980,120,620,'#f7c6ea');blob(80,620,560,'#e4d6ff');blob(1000,1350,560,'#fbd3ec');blob(120,1820,600,'#e9dcff');
+  // ince süs: noktalı çerçeve
+  x.strokeStyle='#b5189f33';x.lineWidth=3;x.setLineDash([2,14]);x.lineCap='round';RR(50,50,W-100,H-100,64);x.stroke();x.setLineDash([]);
+  // logo (mor gradyan)
+  if(logo){const lw=470,lh=lw*logo.height/logo.width,o=document.createElement('canvas');o.width=lw;o.height=lh;const ox=o.getContext('2d');ox.drawImage(logo,0,0,lw,lh);ox.globalCompositeOperation='source-in';const g=ox.createLinearGradient(0,0,lw,0);g.addColorStop(0,'#b5189f');g.addColorStop(1,'#560dad');ox.fillStyle=g;ox.fillRect(0,0,lw,lh);x.drawImage(o,(W-lw)/2,215)}
+  // etiket
+  x.font='700 30px Quicksand,sans-serif';const lab='EVLİLİĞE HAZIR MISIN?';x.letterSpacing='6px';const lw2=x.measureText(lab).width+70;
+  x.fillStyle='#ffffffcc';RR((W-lw2)/2,330,lw2,64,32);x.fill();x.strokeStyle='#b5189f40';x.lineWidth=2;x.stroke();
+  x.fillStyle='#8a1a8c';x.textAlign='center';x.fillText(lab,W/2+3,373);x.letterSpacing='0px';
+  // ana kart
+  const CX=90,CY=425,CW=W-180;
+  x.font='700 96px Mayeka,Quicksand,sans-serif';const TL=wrap(x,r.t,CW-120);x.font='500 40px Quicksand,sans-serif';const ML=wrap(x,r.d,CW-150);x.font='500 34px Quicksand,sans-serif';const TP=wrap(x,tip,CW-190);
+  const CH=Math.min(1230,250+170+150+(TL.length-1)*100+80+ML.length*56+30+90+TP.length*46+60);
+  x.save();x.shadowColor='#560dad33';x.shadowBlur=70;x.shadowOffsetY=30;x.fillStyle='#ffffff';RR(CX,CY,CW,CH,56);x.fill();x.restore();
+  // yüzde halkası
+  const cy=CY+250,rr=170;x.lineWidth=34;x.lineCap='round';x.strokeStyle='#f1e8f6';x.beginPath();x.arc(W/2,cy,rr,0,Math.PI*2);x.stroke();
+  x.strokeStyle=grad(W/2-rr,W/2+rr);x.beginPath();x.arc(W/2,cy,rr,-Math.PI/2,-Math.PI/2+Math.PI*2*pct/100);x.stroke();
+  for(let i=0;i<40;i++){const a=i/40*Math.PI*2,r1=rr+40,r2=rr+(i%5?48:56);x.strokeStyle=i/40*100<=pct?'#b5189f55':'#2a065614';x.lineWidth=4;x.beginPath();x.moveTo(W/2+Math.cos(a-Math.PI/2)*r1,cy+Math.sin(a-Math.PI/2)*r1);x.lineTo(W/2+Math.cos(a-Math.PI/2)*r2,cy+Math.sin(a-Math.PI/2)*r2);x.stroke()}
+  x.fillStyle=grad(W/2-120,W/2+120);x.font='700 118px Quicksand,sans-serif';x.textBaseline='middle';x.fillText('%'+pct,W/2,cy-6);
+  x.fillStyle='#8a7d99';x.font='600 34px Quicksand,sans-serif';x.fillText('hazırsın',W/2,cy+78);x.textBaseline='alphabetic';
+  // emoji rozeti (halkanın üstünde)
+  x.save();x.shadowColor='#560dad40';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle='#fff';x.beginPath();x.arc(W/2+rr*.72,cy-rr*.72,62,0,Math.PI*2);x.fill();x.restore();
+  x.font='68px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textBaseline='middle';x.fillText(r.e,W/2+rr*.72,cy-rr*.72+4);x.textBaseline='alphabetic';
+  // başlık + mesaj
+  let y=cy+rr+150;x.fillStyle='#2a0656';x.font='700 96px Mayeka,Quicksand,sans-serif';const tl=TL;tl.forEach((l,i)=>x.fillText(l,W/2,y+i*100));
+  y+=(tl.length-1)*100+80;x.fillStyle='#5a4a6e';x.font='500 40px Quicksand,sans-serif';const ml=ML;ml.forEach((l,i)=>x.fillText(l,W/2,y+i*56));
+  // ipucu kutusu
+  y+=ml.length*56+30;x.font='500 34px Quicksand,sans-serif';const tp=TP;const th=90+tp.length*46;
+  x.fillStyle='#fbf0f8';RR(CX+50,y,CW-100,th,30);x.fill();x.fillStyle=grad(CX+50,CX+60);RR(CX+50,y,10,th,5);x.fill();
+  x.textAlign='left';x.fillStyle='#b5189f';x.font='700 30px Quicksand,sans-serif';x.fillText('♡  SANA ÖZEL İPUCU',CX+95,y+52);
+  x.fillStyle='#4a3a5e';x.font='500 34px Quicksand,sans-serif';tp.forEach((l,i)=>x.fillText(l,CX+95,y+102+i*46));x.textAlign='center';
+  // alt imza
+  y=CY+CH+95;x.fillStyle=grad(W/2-260,W/2+260);x.font='700 70px Mayeka,Quicksand,sans-serif';x.fillText('Evlilik zor değil',W/2,y);
+  x.fillStyle='#5a4a6e';x.font='600 36px Quicksand,sans-serif';x.fillText('Biz de okurken evlendik ♡',W/2,y+60);
+  return c};
+ const done=async()=>{const pct=Math.round(sc/(N*3)*100),r=R.find(z=>pct>=z.min);const weak=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];
+  const tip=weak&&weak[1]>0?TIPS[weak[0]]:'Her konuda dengeli cevaplar verdin. Maşallah!';
+  box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qres"><div class="qcard"><div class="qph">Kartın hazırlanıyor…</div></div><div class="qtx"><div class="emo">${r.e}</div><div class="pct">%${pct} hazır</div><h3>${r.t}</h3><p>${r.d}</p><div class="tip"><b>Sana özel ipucu</b>${tip}</div><div class="btns"><button class="btn g" type="button" id="qsh">Kartı paylaş</button><button class="btn w" type="button" id="qdl">Kartı indir</button></div><div class="btns" style="margin-top:10px"><a class="btn y" href="${r.v[0]}" target="_blank" rel="noopener">▶ ${r.v[1]}</a><button class="btn w" type="button" id="qre">Tekrar çöz</button></div></div></div>`;
+  document.getElementById('qre').onclick=start;
+  const c=await card(r,pct,tip),url=c.toDataURL('image/png');box.querySelector('.qcard').innerHTML=`<img src="${url}" alt="Sonuç kartı: ${r.t}, yüzde ${pct}">`;
+  const blob=await new Promise(res=>c.toBlob(res,'image/png')),file=new File([blob],'enesveesra-sonucum.png',{type:'image/png'});
+  const dl=()=>{const a=document.createElement('a');a.href=url;a.download='enesveesra-sonucum.png';document.body.appendChild(a);a.click();a.remove()};
+  document.getElementById('qdl').onclick=dl;
+  document.getElementById('qsh').onclick=async e=>{const txt=`"Evliliğe hazır mısın?" testinde sonucum: ${r.t} ${r.e} (%${pct}) Sen de çöz: https://enesveesra.github.io/#test`;
+   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:txt})}catch(_){}}
+   else if(navigator.share){try{await navigator.share({title:'Evliliğe hazır mısın?',text:txt,url:'https://enesveesra.github.io/#test'})}catch(_){}}
+   else{dl();try{await navigator.clipboard.writeText(txt)}catch(_){}e.target.textContent='Kart indirildi ✓'}}};
+ document.getElementById('qgo').onclick=start}
 {const cs=[...document.querySelectorAll('#liste input')],ilk=cs.filter(c=>c.dataset.id[0]==='a');let st={};try{st=JSON.parse(localStorage.getItem('sadeListe')||'{}')}catch(_){}
  const up=()=>{const n=ilk.filter(c=>c.checked).length;document.getElementById('lnum').textContent=n;document.getElementById('lbar').style.width=n/ilk.length*100+'%';
   document.getElementById('lmsg').textContent=n===ilk.length?'Tebrikler! İlk gün için her şey hazır. Gerisi zamanla, birlikte 💍':n>=ilk.length/2?'Yarıdan fazlası tamam, sandığından çok daha yakınsın.':'';
